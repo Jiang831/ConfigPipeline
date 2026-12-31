@@ -6,17 +6,17 @@
 
 services:
   config-pipeline:
-    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.0.0-enhanced}
+    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.0.1-enhanced}
     container_name: ${CP_CONTAINER_NAME:-config-pipeline}
     labels:
       org.opencontainers.image.title: ConfigPipeline
-      org.opencontainers.image.version: "1.0.0"
-      org.opencontainers.image.revision: "20261231.1"
+      org.opencontainers.image.version: "1.0.1"
+      org.opencontainers.image.revision: "20261231.2"
     restart: unless-stopped
     init: true
 
     ports:
-      - "${CP_WEB_PORT:-58095}:58095"
+      - "${CP_WEB_PORT:-58058}:58058"
 
     dns:
       - ${CP_DNS_PRIMARY:-223.5.5.5}

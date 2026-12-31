@@ -259,7 +259,7 @@ jobs:
       - name: Smoke test enhanced container binary and /healthz
         run: |
           docker run --rm --entrypoint /usr/local/bin/mihomo configpipeline-ci:enhanced-test -v
-          CID=$(docker run -d -p 127.0.0.1:58295:58095 \
+          CID=$(docker run -d -p 127.0.0.1:58295:58058 \
             -e CP_USERNAME=root \
             -e CP_AUTO_SYNC_CORE=false \
             configpipeline-ci:enhanced-test)
@@ -349,7 +349,7 @@ jobs:
       - name: Smoke test official container binary and /healthz
         run: |
           docker run --rm --entrypoint /usr/local/bin/mihomo configpipeline-ci:official-test -v
-          CID=$(docker run -d -p 127.0.0.1:58395:58095 \
+          CID=$(docker run -d -p 127.0.0.1:58395:58058 \
             -e CP_USERNAME=root \
             -e CP_AUTO_SYNC_CORE=false \
             configpipeline-ci:official-test)
