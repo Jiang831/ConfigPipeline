@@ -1,60 +1,65 @@
-:root {
-  --cp-bg: #0d1117;
-  --cp-card: #161b22;
-  --cp-border: #30363d;
-  --cp-input: #0d1117;
-  --cp-text: #e6edf3;
-  --cp-muted: #8b949e;
-}
-
-body.cp-body {
-  background-color: var(--cp-bg);
-  color: var(--cp-text);
+body {
   font-size: 13.5px;
 }
 
-.cp-topbar {
-  background-color: #12171e;
-  border-color: var(--cp-border) !important;
+.cp-auth-card {
+  width: min(440px, 100%);
 }
 
-.cp-brand {
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: 0.2px;
+.cp-logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-s);
+  background: var(--accent-soft);
+  border: 1px solid var(--line-2);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cp-logo-sm {
+  width: 30px;
+  height: 30px;
+}
+
+.cp-eye-btn {
+  border-color: var(--line-2) !important;
+  color: var(--text-2) !important;
+  background: var(--surface-2) !important;
+}
+
+.cp-auth-help summary {
+  cursor: pointer;
+  list-style: none;
 }
 
 .cp-pill {
   font-size: 12px;
   padding: 2px 10px;
   border-radius: 999px;
-  background: #1f2937;
-  border: 1px solid var(--cp-border);
-  color: #cbd5e1;
+  background: var(--accent-soft);
+  border: 1px solid var(--line-2);
+  color: var(--accent-text);
 }
 
-.cp-card {
-  background-color: var(--cp-card);
-  border: 1px solid var(--cp-border);
-  border-radius: 10px;
-}
-
-.cp-card .card-header {
-  background-color: transparent;
-  border-bottom: 1px solid var(--cp-border);
+.cp-step-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cp-card-title {
   font-weight: 600;
   font-size: 14px;
-}
-
-.cp-input,
-.cp-select {
-  background-color: var(--cp-input) !important;
-  color: var(--cp-text) !important;
-  border: 1px solid var(--cp-border) !important;
-  border-radius: 6px;
 }
 
 /* 自定义右侧干净下拉箭头 */
@@ -72,41 +77,49 @@ body.cp-body {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px dashed #475569;
-  border-radius: 8px;
-  padding: 12px;
-  color: var(--cp-muted);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-s);
+  padding: 10px;
+  color: var(--text-2);
   cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s;
 }
 
 .cp-dropzone:hover,
 .cp-dropzone.dragover {
-  border-color: #3b82f6;
-  background-color: rgba(59, 130, 246, 0.08);
-  color: var(--cp-text);
+  border-color: var(--accent-text);
+  background-color: var(--accent-soft);
+  color: var(--text);
 }
 
 .cp-table th,
 .cp-table td {
-  border-color: var(--cp-border) !important;
+  border-color: var(--line) !important;
   vertical-align: middle;
 }
 
-.cp-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+.cp-preview-list {
+  max-height: 112px;
+  overflow-y: auto;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.cp-inline-details summary {
+  cursor: pointer;
+  user-select: none;
 }
 
 .cp-log {
-  background-color: #0b0f14;
-  border: 1px solid var(--cp-border);
-  border-radius: 6px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
   padding: 10px;
-  height: 175px;
+  height: 165px;
   overflow-y: auto;
   font-size: 12px;
   line-height: 1.45;
-  color: #cbd5e1;
+  color: var(--text);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -118,7 +131,7 @@ body.cp-body {
   width: 16px;
   height: 16px;
   font-size: 11px;
-  color: var(--cp-muted);
+  color: var(--text-2);
   cursor: help;
   position: relative;
 }
@@ -132,17 +145,17 @@ body.cp-body {
   transform: translateX(-50%);
   width: 260px;
   padding: 8px 10px;
-  border-radius: 6px;
-  background: #1f2937;
-  border: 1px solid #475569;
-  color: #f8fafc;
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  color: var(--text);
   font-size: 12px;
   line-height: 1.45;
   font-weight: 400;
   z-index: 1050;
   white-space: normal;
   pointer-events: none;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--pop-shadow);
 }
 
 .cp-summary {

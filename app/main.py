@@ -34,6 +34,7 @@ from app.auth import (
 from app.config import Settings, load_settings
 from app.core_manager import CoreManager
 from app.log_store import PipelineLogStore
+from app.settings_store import PipelineSettingsStore
 from app.pipeline.compile_core import ALL_TARGETS, compile_configs, inspect_personal_rules
 from app.pipeline.gate import compute_sniffer_diff, run_mihomo_test, verify_topology_parity
 from app.pipeline.ingest import IngestStore
@@ -66,6 +67,12 @@ class PipelineRunReq(BaseModel):
     deep_rename: bool | None = None
     targets: list[str] | None = None
     dry_run: bool = False
+    overrides: dict[str, Any] | None = None
+
+
+class UiSettingsReq(BaseModel):
+    style: str
+    skin: str
 
 
 class RollbackReq(BaseModel):
@@ -99,6 +106,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             ensure_initial_credentials(conn, settings.data_dir, settings.username, settings.password)
 
     auth = SessionAuth(connect)
+    settings_store = PipelineSettingsStore(settings)
     ingest = IngestStore(settings.data_dir, settings.inbox_dir, settings.private_dir)
     core_mgr = CoreManager(
         data_dir=settings.data_dir,
@@ -168,23 +176,41 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         auth.change_password(sess.username, body.old_password, body.new_password)
         return {"ok": True, "message": "密码已更新"}
 
+    def _derive_links(pipe_cfg: dict[str, Any]) -> dict[str, str]:
+        nq = str(pipe_cfg.get("nodequality_url") or settings.nodequality_url or "").strip()
+        raw_rt = str(pipe_cfg.get("router_url") or settings.router_url or "").strip()
+        if raw_rt:
+            from urllib.parse import urlsplit
+            sp = urlsplit(raw_rt)
+            origin = f"{sp.scheme}://{sp.netloc}" if sp.scheme and sp.netloc else raw_rt.rstrip("/")
+            oc_url = raw_rt if "/admin/services/" in raw_rt else f"{origin}/cgi-bin/luci/admin/services/openclash"
+            mt_url = f"{origin}/cgi-bin/luci/admin/services/mt_openclash"
+        else:
+            oc_url = ""
+            mt_url = ""
+        return {
+            "nodequality_url": nq,
+            "router_url": oc_url,
+            "router_mt_url": mt_url,
+        }
+
     @app.get("/api/bootstrap")
     def api_bootstrap(sess: Session = Depends(require_session)):
         prefix_cfg = load_prefix_config(settings.private_dir)
+        pipe_pub = settings_store.get_pipeline_public()
         return {
             "version": VERSION,
             "revision": REVISION,
             "username": sess.username,
             "csrf_token": sess.csrf,
             "defaults": {
-                "add_prefix": settings.default_add_prefix,
-                "deep_rename": settings.default_deep_rename,
-                "targets": list(ALL_TARGETS),
+                "add_prefix": pipe_pub["add_prefix"],
+                "deep_rename": pipe_pub["deep_rename"],
+                "targets": pipe_pub["targets"],
             },
-            "links": {
-                "nodequality_url": settings.nodequality_url,
-                "router_url": settings.router_url,
-            },
+            "pipeline_settings": pipe_pub,
+            "ui_settings": settings_store.get_ui(),
+            "links": _derive_links(pipe_pub),
             "public_base_url": settings.public_base_url,
             "prefix_options": prefix_cfg["options"],
             "sources": ingest.list_sources(),
@@ -195,6 +221,25 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             "router_phase2": router_client.status(),
             "logs": log_store.recent(120),
         }
+
+    @app.get("/api/settings/pipeline")
+    def api_get_pipeline_settings(_sess: Session = Depends(require_session)):
+        return {"ok": True, "pipeline_settings": settings_store.get_pipeline_public()}
+
+    @app.put("/api/settings/pipeline")
+    def api_put_pipeline_settings(body: dict[str, Any], _sess: Session = Depends(require_session)):
+        updated = settings_store.update_pipeline(body or {})
+        append_log("INFO", "settings", "已保存流水线自定义参数")
+        return {"ok": True, "pipeline_settings": updated, "links": _derive_links(updated)}
+
+    @app.get("/api/settings/ui")
+    def api_get_ui_settings(_sess: Session = Depends(require_session)):
+        return {"ok": True, "ui_settings": settings_store.get_ui()}
+
+    @app.put("/api/settings/ui")
+    def api_put_ui_settings(body: UiSettingsReq, _sess: Session = Depends(require_session)):
+        ui = settings_store.update_ui(body.style, body.skin)
+        return {"ok": True, "ui_settings": ui}
 
     @app.post("/api/sources/upload")
     async def api_upload(files: list[UploadFile] = File(...), _sess: Session = Depends(require_session)):
@@ -258,9 +303,16 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         if not run_lock.acquire(blocking=False):
             raise HTTPException(409, "已有流水线任务正在执行，请稍候")
         try:
-            add_prefix = settings.default_add_prefix if body.add_prefix is None else bool(body.add_prefix)
-            deep_rename = settings.default_deep_rename if body.deep_rename is None else bool(body.deep_rename)
-            selected_targets = body.targets or list(ALL_TARGETS)
+            eff = settings_store.get_pipeline_effective()
+            if body.overrides:
+                for k, v in body.overrides.items():
+                    if k in eff and v is not None:
+                        if k in ("tailscale_auth_key", "api_secret") and not str(v).strip():
+                            continue
+                        eff[k] = v
+            add_prefix = bool(eff["add_prefix"]) if body.add_prefix is None else bool(body.add_prefix)
+            deep_rename = bool(eff["deep_rename"]) if body.deep_rename is None else bool(body.deep_rename)
+            selected_targets = body.targets or list(eff.get("targets") or ALL_TARGETS)
 
             if settings.auto_sync_core:
                 try:
@@ -291,6 +343,17 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
                 private_dir=settings.private_dir,
                 add_prefix=add_prefix,
                 deep_rename=deep_rename,
+                filter_info_nodes=bool(eff.get("filter_info_nodes", True)),
+                emoji_replace=bool(eff.get("emoji_replace", True)),
+                extra_filter_keywords=list(eff.get("extra_filter_keywords") or []),
+                custom_prefix_rules=list(eff.get("custom_prefix_rules") or []),
+                rename_options={
+                    "enable_region_recognition": bool(eff.get("enable_region_recognition", True)),
+                    "enable_server_assist": bool(eff.get("enable_server_assist", True)),
+                    "name_template": str(eff.get("name_template") or "地区优先"),
+                    "keep_protocol_tag": bool(eff.get("keep_protocol_tag", True)),
+                    "dedup_mode": str(eff.get("dedup_mode") or "自动追加序号"),
+                },
             )
             append_log(
                 "INFO",
@@ -303,9 +366,13 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
                 templates_dir=settings.templates_dir,
                 publish_dir=settings.publish_dir,
                 public_base_url=settings.public_base_url,
-                api_secret=settings.api_secret,
+                api_secret=str(eff.get("api_secret") or settings.api_secret),
                 private_dir=settings.private_dir,
                 selected_targets=selected_targets,
+                rule_set_profile=str(eff.get("rule_set_profile") or "none"),
+                tailscale_hostname=str(eff.get("tailscale_hostname") or ""),
+                tailscale_remote_subnets=list(eff.get("tailscale_remote_subnets") or []),
+                tailscale_auth_key=str(eff.get("tailscale_auth_key") or ""),
             )
             append_log("INFO", "compile", f"配置编译完成：{', '.join(compile_res['outputs'].keys())}")
 

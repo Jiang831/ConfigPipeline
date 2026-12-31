@@ -1,30 +1,48 @@
 <!doctype html>
-<html lang="zh-CN" data-bs-theme="dark">
+<html lang="zh-CN" data-style="antigravity" data-skin="ag-nebula" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ConfigPipeline · 配置自动化流水线</title>
+  <title>Mihomo 配置中枢 · 多机场整合与自动化发布</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/static/tabler.min.css" />
+  <link rel="stylesheet" href="/static/themes.css" />
   <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/themes.js"></script>
 </head>
-<body class="cp-body">
-  <header class="cp-topbar border-bottom">
+<body>
+  <header class="cp-topbar">
     <div class="container-xl d-flex flex-wrap align-items-center justify-content-between py-2 gap-2">
       <div class="d-flex align-items-center gap-2">
-        <span class="cp-brand">ConfigPipeline</span>
+        <div class="cp-logo-mark cp-logo-sm" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+            <path d="M7 10L16 5L25 10V22L16 27L7 22V10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M7 10L16 15L25 10M16 15V27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="15" r="2.6" fill="var(--accent-2)"/>
+          </svg>
+        </div>
+        <span class="cp-display fw-bold fs-4">Mihomo 配置中枢</span>
         <span id="core-pill" class="cp-pill" title="当前用于 mihomo -t 校验的增强核心版本">核心读取中...</span>
         <button id="btn-top-sync-core" class="btn btn-sm btn-warning d-none" type="button">同步新版核心</button>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <a id="link-nq" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">NodeQuality 诊断</a>
-        <a id="link-router" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">主力旁路由</a>
+        <a id="link-nq" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">节点诊断</a>
+        <a id="link-router" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">OpenClash 插件</a>
+        <a id="link-router-mt" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">增强管理</a>
+        <button id="btn-theme" class="cp-icon-btn" type="button" title="外观与主题（11 种外观 × 10+ 配色）" aria-label="外观与主题">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+          </svg>
+        </button>
         <button id="btn-logout" class="btn btn-sm btn-outline-secondary" type="button">退出</button>
       </div>
     </div>
   </header>
 
   <main class="container-xl py-3">
-    <!-- Sniffer 变更提醒条（仅在 skip-domain 变动时出现） -->
+    <!-- Sniffer 变更提醒条 -->
     <div id="sniffer-alert" class="alert alert-warning d-none mb-3" role="alert">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div>
@@ -35,15 +53,16 @@
       </div>
     </div>
 
-    <!-- 主区三张清爽卡片 -->
+    <!-- 2×2 四阶段流水线卡片 -->
     <div class="row g-3 mb-3">
-      <!-- 卡片 1：机场订阅源 -->
-      <div class="col-lg-5">
+      <!-- ① 订阅源与整理 -->
+      <div class="col-lg-6">
         <div class="card cp-card h-100">
           <div class="card-header d-flex align-items-center justify-content-between py-2">
             <div class="d-flex align-items-center gap-2">
-              <span class="cp-card-title">1. 机场订阅源</span>
-              <span class="cp-tip" tabindex="0" data-tip="支持直接拖入 OpenClash 增强管理「导出配置」打包的 .zip 或多个 .yaml/.txt；系统会自动排除 gateway.yaml 等成品文件防止套娃。">ⓘ</span>
+              <span class="cp-step-badge">1</span>
+              <span class="cp-card-title">订阅源与节点整理</span>
+              <span class="cp-tip" tabindex="0" data-tip="对应「节点整理」动作：支持直接拖入增强管理 2.0.16 导出的 .zip 或多份 .yaml；自动过滤到期/流量提示节点并保留机场私有 DoH。">ⓘ</span>
             </div>
             <div class="d-flex gap-1">
               <button id="btn-scan-inbox" class="btn btn-sm btn-outline-secondary" type="button">扫描收件箱</button>
@@ -55,15 +74,15 @@
               <span>点击选择或拖拽 `.zip` / `.yaml` 订阅到此</span>
               <input id="file-input" type="file" multiple accept=".zip,.yaml,.yml,.txt" hidden />
             </label>
-            <div class="table-responsive flex-grow-1">
+            <div class="table-responsive" style="max-height: 210px;">
               <table class="table table-sm table-vcenter cp-table mb-0">
                 <thead>
                   <tr>
-                    <th style="width:32px;"><input id="chk-all-src" class="form-check-input" type="checkbox" checked /></th>
-                    <th>文件</th>
-                    <th style="width:130px;">机场前缀</th>
-                    <th style="width:64px;">节点</th>
-                    <th style="width:36px;"></th>
+                    <th style="width:30px;"><input id="chk-all-src" class="form-check-input" type="checkbox" checked /></th>
+                    <th>订阅文件</th>
+                    <th style="width:128px;">机场前缀</th>
+                    <th style="width:54px;">节点</th>
+                    <th style="width:32px;"></th>
                   </tr>
                 </thead>
                 <tbody id="sources-tbody">
@@ -71,80 +90,194 @@
                 </tbody>
               </table>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 卡片 2：流水线选项与操作 -->
-      <div class="col-lg-3">
-        <div class="card cp-card h-100">
-          <div class="card-header d-flex align-items-center gap-2 py-2">
-            <span class="cp-card-title">2. 流水线与发布</span>
-            <span class="cp-tip" tabindex="0" data-tip="沿用单核双前端契约：整理节点、可选名称优化、编译 4+1 产物并用内置增强 Mihomo -t 与 NodeQuality 拓扑双门禁校验后原子发布。">ⓘ</span>
-          </div>
-          <div class="card-body d-flex flex-column justify-content-between gap-3">
-            <div class="d-flex flex-column gap-2">
-              <label class="form-check form-switch d-flex align-items-center justify-content-between px-0">
-                <span>追加机场前缀 <span class="cp-tip" tabindex="0" data-tip="为各机场节点统一加上机场前缀（如 机场A / 机场B），便于在策略组区分来源。">ⓘ</span></span>
+            <div class="cp-subbox p-2 d-flex flex-wrap gap-3 align-items-center">
+              <label class="form-check form-switch mb-0 d-flex align-items-center gap-2">
                 <input id="opt-prefix" class="form-check-input m-0" type="checkbox" checked />
+                <span class="small">追加机场前缀</span>
               </label>
-              <label class="form-check form-switch d-flex align-items-center justify-content-between px-0">
-                <span>节点名深度优化 <span class="cp-tip" tabindex="0" data-tip="按地区/协议/序号标准化节点命名，并在发生重名冲突时安全中止。">ⓘ</span></span>
-                <input id="opt-rename" class="form-check-input m-0" type="checkbox" checked />
+              <label class="form-check form-switch mb-0 d-flex align-items-center gap-2">
+                <input id="opt-filter" class="form-check-input m-0" type="checkbox" checked />
+                <span class="small">过滤流量/到期节点</span>
               </label>
-              <hr class="my-1 border-secondary-subtle" />
-              <div class="small text-secondary mb-1">发布目标（4+1）</div>
-              <label class="form-check mb-1"><input class="form-check-input tgt-chk" type="checkbox" value="openclash_router" checked /> <span class="form-check-label">gateway.yaml + 拓扑</span></label>
-              <label class="form-check mb-1"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile" checked /> <span class="form-check-label">endpoint.yaml</span></label>
-              <label class="form-check mb-1"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile_tailscale" checked /> <span class="form-check-label">endpoint-tailscale.yaml</span></label>
-              <label class="form-check mb-0"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile_tailscale_plus" checked /> <span class="form-check-label">endpoint-tailscale-plus.yaml</span></label>
+              <label class="form-check form-switch mb-0 d-flex align-items-center gap-2">
+                <input id="opt-emoji" class="form-check-input m-0" type="checkbox" checked />
+                <span class="small">特征 Emoji 替换</span>
+              </label>
             </div>
-            <div class="d-flex flex-column gap-2">
-              <button id="btn-preview" class="btn btn-primary w-100" type="button">试跑预览</button>
-              <button id="btn-publish" class="btn btn-success w-100" type="button">一键编译并发布</button>
-              <button id="btn-rollback" class="btn btn-warning w-100" type="button">回退上一版</button>
-            </div>
+            <details class="cp-inline-details">
+              <summary class="small text-secondary">自定义额外过滤关键词</summary>
+              <div class="mt-2">
+                <input id="opt-extra-filter" class="form-control form-control-sm cp-input" type="text" placeholder="用逗号分隔，例如：测试,维护,倍率" />
+              </div>
+            </details>
           </div>
         </div>
       </div>
 
-      <!-- 卡片 3：在线成品状态 -->
-      <div class="col-lg-4">
+      <!-- ② 节点名处理 -->
+      <div class="col-lg-6">
         <div class="card cp-card h-100">
           <div class="card-header d-flex align-items-center justify-content-between py-2">
             <div class="d-flex align-items-center gap-2">
-              <span class="cp-card-title">3. 当前在线成品</span>
-              <span class="cp-tip" tabindex="0" data-tip="仅原子更新 4+1 指定目标；绝对不触碰 updates/ 更新通道及 NodeQuality 的质量文件。">ⓘ</span>
+              <span class="cp-step-badge">2</span>
+              <span class="cp-card-title">节点名处理</span>
+              <span class="cp-tip" tabindex="0" data-tip="对应「节点名处理」动作：统一按地区、来源、序号与协议标准化命名；先优化自身名称，再统一挂载机场前缀。">ⓘ</span>
+            </div>
+            <label class="form-check form-switch mb-0 d-flex align-items-center gap-2">
+              <span class="small text-secondary">启用优化</span>
+              <input id="opt-rename" class="form-check-input m-0" type="checkbox" checked />
+            </label>
+          </div>
+          <div class="card-body d-flex flex-column justify-content-between gap-2">
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <label class="form-label small text-secondary mb-1" for="opt-name-template">命名模板</label>
+                <select id="opt-name-template" class="form-select form-select-sm cp-select">
+                  <option value="地区优先">地区优先（推荐）</option>
+                  <option value="来源优先">来源优先</option>
+                  <option value="混合模板">混合模板</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label small text-secondary mb-1" for="opt-dedup-mode">重名去重模式</label>
+                <select id="opt-dedup-mode" class="form-select form-select-sm cp-select">
+                  <option value="自动追加序号">自动追加序号</option>
+                  <option value="自动追加server尾号">自动追加域名尾号</option>
+                  <option value="自动追加协议标签">自动追加协议标签</option>
+                </select>
+              </div>
+            </div>
+            <div class="cp-subbox p-2 d-flex flex-wrap gap-3 align-items-center">
+              <label class="form-check form-switch mb-0 d-flex align-items-center gap-2">
+                <input id="opt-region-rec" class="form-check-input m-0" type="checkbox" checked />
+                <span class="small">名称地区识别</span>
+              </label>
+              <label class="form-check form-switch mb-0 d-flex align-items-center gap-2">
+                <input id="opt-server-assist" class="form-check-input m-0" type="checkbox" checked />
+                <span class="small">Server 辅助识别</span>
+              </label>
+              <label class="form-check form-switch mb-0 d-flex align-items-center gap-2">
+                <input id="opt-keep-proto" class="form-check-input m-0" type="checkbox" checked />
+                <span class="small">保留协议标签</span>
+              </label>
+            </div>
+            <div class="cp-subbox p-2 flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="small text-secondary">最近改名预览（试跑或发布后更新）</span>
+                <span id="rename-count-badge" class="small text-secondary cp-mono"></span>
+              </div>
+              <div id="rename-preview-box" class="cp-preview-list cp-mono small text-secondary">点击「试跑预览」或「一键编译并发布」后展示旧名 → 新名对照</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 转 Mihomo 配置与 Tailscale -->
+      <div class="col-lg-6">
+        <div class="card cp-card h-100">
+          <div class="card-header d-flex align-items-center justify-content-between py-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="cp-step-badge">3</span>
+              <span class="cp-card-title">配置编译与 Tailscale 组网</span>
+              <span class="cp-tip" tabindex="0" data-tip="对应「转Mihomo配置」动作：固化双端并开 5 支柱，并支持直接调整外部规则集与 Tailscale 子网参数。">ⓘ</span>
+            </div>
+            <button id="btn-save-pipeline" class="btn btn-sm btn-outline-primary" type="button">保存参数</button>
+          </div>
+          <div class="card-body d-flex flex-column gap-2">
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <label class="form-label small text-secondary mb-1">发布目标（4+1）</label>
+                <div class="cp-subbox p-2 d-flex flex-column gap-1">
+                  <label class="form-check mb-0"><input class="form-check-input tgt-chk" type="checkbox" value="openclash_router" checked /> <span class="form-check-label small">gateway.yaml + 拓扑</span></label>
+                  <label class="form-check mb-0"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile" checked /> <span class="form-check-label small">endpoint.yaml</span></label>
+                  <label class="form-check mb-0"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile_tailscale" checked /> <span class="form-check-label small">endpoint-tailscale.yaml</span></label>
+                  <label class="form-check mb-0"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile_tailscale_plus" checked /> <span class="form-check-label small">endpoint-tailscale-plus.yaml</span></label>
+                </div>
+              </div>
+              <div class="col-sm-6 d-flex flex-column gap-2">
+                <div>
+                  <label class="form-label small text-secondary mb-1" for="opt-ruleset-profile">外部广告规则集</label>
+                  <select id="opt-ruleset-profile" class="form-select form-select-sm cp-select">
+                    <option value="none">不启用（保持当前配置）</option>
+                    <option value="awa_only_ads">AWAvenue · 纯广告</option>
+                    <option value="awa_ads_privacy">AWAvenue · 广告 + 隐私</option>
+                    <option value="awa_ads_unwelcome">AWAvenue · 广告 + 不受欢迎</option>
+                    <option value="awa_full">AWAvenue · 完整防护</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label small text-secondary mb-1" for="opt-ts-hostname">Tailscale 设备名</label>
+                  <input id="opt-ts-hostname" class="form-control form-control-sm cp-input" type="text" placeholder="cmfa-mihomo" />
+                </div>
+              </div>
+            </div>
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <label class="form-label small text-secondary mb-1" for="opt-ts-subnets">Tailscale 远端私网（每行一个 CIDR）</label>
+                <textarea id="opt-ts-subnets" class="form-control form-control-sm cp-input cp-mono" rows="2" placeholder="例如：192.0.2.0/24"></textarea>
+              </div>
+              <div class="col-sm-6 d-flex flex-column gap-1">
+                <div>
+                  <label class="form-label small text-secondary mb-1" for="opt-ts-authkey">Tailscale Auth Key（留空保持现有）</label>
+                  <input id="opt-ts-authkey" class="form-control form-control-sm cp-input" type="password" placeholder="tskey-auth-...（可选）" />
+                </div>
+                <div>
+                  <label class="form-label small text-secondary mb-1" for="opt-api-secret">Mihomo API Secret（留空保持现有）</label>
+                  <input id="opt-api-secret" class="form-control form-control-sm cp-input" type="password" placeholder="管理面板密钥（可选）" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 门禁与原子发布 -->
+      <div class="col-lg-6">
+        <div class="card cp-card h-100">
+          <div class="card-header d-flex align-items-center justify-content-between py-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="cp-step-badge">4</span>
+              <span class="cp-card-title">校验门禁与在线成品</span>
+              <span class="cp-tip" tabindex="0" data-tip="按 ①→②→③ 串联执行，经内置增强 Mihomo -t 与 NodeQuality 拓扑一致性双门禁后原子发布，绝不覆盖更新通道或质量报告。">ⓘ</span>
             </div>
             <button id="btn-show-qr" class="btn btn-sm btn-outline-secondary" type="button">手机扫码</button>
           </div>
-          <div class="card-body">
-            <div id="published-list" class="d-flex flex-column gap-2"></div>
+          <div class="card-body d-flex flex-column justify-content-between gap-2">
+            <div class="d-flex flex-wrap gap-2">
+              <button id="btn-preview" class="btn btn-primary flex-fill" type="button">试跑预览</button>
+              <button id="btn-publish" class="btn cp-btn-primary flex-fill" type="button">一键编译并发布</button>
+              <button id="btn-rollback" class="btn btn-warning" type="button">回退上一版</button>
+            </div>
+            <div id="published-list" class="d-flex flex-column gap-2 mt-1"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 低频设置与引擎状态（默认折叠） -->
+    <!-- 低频设置抽屉 -->
     <details class="card cp-card mb-3">
       <summary class="card-header cp-summary py-2 d-flex align-items-center justify-content-between">
-        <span>高级设置与引擎状态</span>
-        <span class="small text-secondary">核心热更新 · 私人规则 · 快照历史 · 密码</span>
+        <span class="fw-semibold">高级设置 · 核心热同步 · 快捷跳转 · 密码</span>
+        <span class="small text-secondary">点击展开</span>
       </summary>
       <div class="card-body">
         <div class="row g-3">
           <div class="col-md-4">
-            <div class="small text-secondary mb-1">增强校验核心（支持从 NAS 免重建热更新）</div>
-            <div id="core-detail" class="cp-mono small mb-2">读取中...</div>
+            <div class="small text-secondary mb-1">增强校验核心（支持从更新源免重建热同步）</div>
+            <div id="core-detail" class="cp-mono small mb-2 cp-subbox p-2">读取中...</div>
             <div class="d-flex gap-2">
               <button id="btn-sync-core" class="btn btn-sm btn-primary" type="button">检查并同步核心</button>
               <button id="btn-rollback-core" class="btn btn-sm btn-outline-warning" type="button">回退核心</button>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="small text-secondary mb-1">私人规则契约（只读不覆盖已有规则）</div>
-            <div id="personal-rules-box" class="cp-mono small mb-2">读取中...</div>
-            <div id="phase2-box" class="small text-secondary"></div>
+            <div class="small text-secondary mb-1">私人规则契约（只读不覆盖）与快捷入口地址</div>
+            <div id="personal-rules-box" class="cp-mono small mb-2 cp-subbox p-2">读取中...</div>
+            <div class="d-flex flex-column gap-1">
+              <input id="opt-nq-url" class="form-control form-control-sm cp-input" type="text" placeholder="节点诊断地址（如 http://192.168.x.x:58094）" />
+              <input id="opt-router-url" class="form-control form-control-sm cp-input" type="text" placeholder="主力旁路由 OpenClash 地址" />
+              <button id="btn-save-links" class="btn btn-sm btn-outline-primary mt-1" type="button">保存快捷地址</button>
+            </div>
           </div>
           <div class="col-md-4">
             <div class="small text-secondary mb-1">修改登录密码</div>
@@ -153,12 +286,13 @@
               <input id="pwd-new" class="form-control form-control-sm cp-input" type="password" placeholder="新密码（至少 6 位）" />
               <button id="btn-change-pwd" class="btn btn-sm btn-outline-secondary mt-1" type="button">更新密码</button>
             </div>
+            <div id="phase2-box" class="small text-secondary mt-2"></div>
           </div>
         </div>
       </div>
     </details>
 
-    <!-- 底部常驻紧凑日志窗口（不折叠） -->
+    <!-- 底部常驻紧凑日志窗口 -->
     <div class="card cp-card">
       <div class="card-body p-2">
         <div class="d-flex align-items-center justify-content-between mb-2 gap-2">

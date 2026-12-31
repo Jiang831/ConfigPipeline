@@ -7,8 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     TZ=Asia/Shanghai
 
 LABEL org.opencontainers.image.title="ConfigPipeline" \
-      org.opencontainers.image.version="1.0.2" \
-      org.opencontainers.image.revision="20261231.3"
+      org.opencontainers.image.version="1.1.0" \
+      org.opencontainers.image.revision="20261231.4"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl tzdata openssl \

@@ -6,12 +6,12 @@
 
 services:
   config-pipeline:
-    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.0.2-enhanced}
+    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.1.0-enhanced}
     container_name: ${CP_CONTAINER_NAME:-config-pipeline}
     labels:
       org.opencontainers.image.title: ConfigPipeline
-      org.opencontainers.image.version: "1.0.2"
-      org.opencontainers.image.revision: "20261231.3"
+      org.opencontainers.image.version: "1.1.0"
+      org.opencontainers.image.revision: "20261231.4"
     restart: unless-stopped
     init: true
 

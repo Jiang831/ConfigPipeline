@@ -99,7 +99,7 @@ function renderPublished() {
   wrap.innerHTML = '';
   for (const item of state.published) {
     const row = document.createElement('div');
-    row.className = 'd-flex align-items-center justify-content-between p-2 rounded border border-secondary-subtle';
+    row.className = 'd-flex align-items-center justify-content-between p-2 cp-subbox';
     const sha = item.exists ? item.sha256.slice(0, 10) : '未发布';
     const badge = item.exists ? '<span class="badge bg-green-lt">在线</span>' : '<span class="badge bg-secondary-lt">空</span>';
     const copyBtn = item.url
@@ -153,8 +153,110 @@ function renderSniffer(diff) {
   }
   state.snifferCmd = diff.sync_command || '';
   document.getElementById('sniffer-summary').textContent =
-    `gateway.yaml skip-domain 变动（+${diff.added_total} / -${diff.removed_total}），请同步刷新 44.252 与 88.252 的 openclash_custom_sniffer.yaml。`;
+    `gateway.yaml skip-domain 变动（+${diff.added_total} / -${diff.removed_total}），请同步刷新旁路由的 openclash_custom_sniffer.yaml。`;
   box.classList.remove('d-none');
+}
+
+function renderRenamePreview(previews) {
+  const box = document.getElementById('rename-preview-box');
+  const badge = document.getElementById('rename-count-badge');
+  if (!previews || !previews.length) {
+    box.textContent = '本次未启用名称深度优化，或暂无变更对照。';
+    badge.textContent = '';
+    return;
+  }
+  badge.textContent = `展示前 ${previews.length} 条`;
+  box.textContent = previews.slice(0, 20).map((x) => `${x.old}  →  ${x.new}`).join('\n');
+}
+
+function renderLinks(links) {
+  const apply = (id, url) => {
+    const a = document.getElementById(id);
+    if (!a) return;
+    if (url) {
+      a.href = url;
+      a.classList.remove('d-none');
+    } else {
+      a.classList.add('d-none');
+    }
+  };
+  apply('link-nq', links?.nodequality_url);
+  apply('link-router', links?.router_url);
+  apply('link-router-mt', links?.router_mt_url);
+}
+
+function applyPipelineSettingsToForm(ps) {
+  if (!ps) return;
+  document.getElementById('opt-prefix').checked = !!ps.add_prefix;
+  document.getElementById('opt-filter').checked = ps.filter_info_nodes !== false;
+  document.getElementById('opt-emoji').checked = ps.emoji_replace !== false;
+  document.getElementById('opt-extra-filter').value = (ps.extra_filter_keywords || []).join(', ');
+
+  document.getElementById('opt-rename').checked = !!ps.deep_rename;
+  document.getElementById('opt-name-template').value = ps.name_template || '地区优先';
+  document.getElementById('opt-dedup-mode').value = ps.dedup_mode || '自动追加序号';
+  document.getElementById('opt-region-rec').checked = ps.enable_region_recognition !== false;
+  document.getElementById('opt-server-assist').checked = ps.enable_server_assist !== false;
+  document.getElementById('opt-keep-proto').checked = ps.keep_protocol_tag !== false;
+
+  const targetSet = new Set(ps.targets || []);
+  document.querySelectorAll('.tgt-chk').forEach((chk) => {
+    chk.checked = targetSet.size ? targetSet.has(chk.value) : true;
+  });
+  document.getElementById('opt-ruleset-profile').value = ps.rule_set_profile || 'none';
+  document.getElementById('opt-ts-hostname').value = ps.tailscale_hostname || 'cmfa-mihomo';
+  document.getElementById('opt-ts-subnets').value = (ps.tailscale_remote_subnets || []).join('\n');
+  document.getElementById('opt-ts-authkey').placeholder = ps.has_tailscale_auth_key ? '已配置（留空保持不变）' : 'tskey-auth-...（可选）';
+  document.getElementById('opt-api-secret').placeholder = ps.has_api_secret ? '已配置（留空保持不变）' : '管理面板密钥（可选）';
+  document.getElementById('opt-nq-url').value = ps.nodequality_url || '';
+  document.getElementById('opt-router-url').value = ps.router_url || '';
+}
+
+function collectPipelinePayload() {
+  const targets = Array.from(document.querySelectorAll('.tgt-chk:checked')).map((x) => x.value);
+  const extraKws = document.getElementById('opt-extra-filter').value
+    .split(/[,\n，]+/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const subnets = document.getElementById('opt-ts-subnets').value
+    .split(/[\n,]+/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+  return {
+    add_prefix: document.getElementById('opt-prefix').checked,
+    filter_info_nodes: document.getElementById('opt-filter').checked,
+    emoji_replace: document.getElementById('opt-emoji').checked,
+    extra_filter_keywords: extraKws,
+    deep_rename: document.getElementById('opt-rename').checked,
+    name_template: document.getElementById('opt-name-template').value,
+    dedup_mode: document.getElementById('opt-dedup-mode').value,
+    enable_region_recognition: document.getElementById('opt-region-rec').checked,
+    enable_server_assist: document.getElementById('opt-server-assist').checked,
+    keep_protocol_tag: document.getElementById('opt-keep-proto').checked,
+    targets,
+    rule_set_profile: document.getElementById('opt-ruleset-profile').value,
+    tailscale_hostname: document.getElementById('opt-ts-hostname').value.trim() || 'cmfa-mihomo',
+    tailscale_remote_subnets: subnets,
+    tailscale_auth_key: document.getElementById('opt-ts-authkey').value.trim(),
+    api_secret: document.getElementById('opt-api-secret').value.trim(),
+    nodequality_url: document.getElementById('opt-nq-url').value.trim(),
+    router_url: document.getElementById('opt-router-url').value.trim(),
+  };
+}
+
+async function savePipelineSettings() {
+  const payload = collectPipelinePayload();
+  const res = await api('/api/settings/pipeline', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  document.getElementById('opt-ts-authkey').value = '';
+  document.getElementById('opt-api-secret').value = '';
+  applyPipelineSettingsToForm(res.pipeline_settings);
+  renderLinks(res.links);
+  setStatus('已保存流水线自定义参数');
 }
 
 async function uploadFiles(fileList) {
@@ -173,23 +275,25 @@ async function uploadFiles(fileList) {
 }
 
 async function runPipeline(dryRun) {
-  const targets = Array.from(document.querySelectorAll('.tgt-chk:checked')).map((x) => x.value);
-  setStatus(dryRun ? '正在试跑预览...' : '正在编译、核心校验并原子发布...');
+  const payload = collectPipelinePayload();
+  setStatus(dryRun ? '正在试跑预览...' : '正在按 4 阶段编译、核心校验并原子发布...');
   try {
     const data = await api('/api/pipeline/run', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        add_prefix: document.getElementById('opt-prefix').checked,
-        deep_rename: document.getElementById('opt-rename').checked,
-        targets,
+        add_prefix: payload.add_prefix,
+        deep_rename: payload.deep_rename,
+        targets: payload.targets,
         dry_run: dryRun,
+        overrides: payload,
       }),
     });
     state.published = data.published;
     state.logs = data.logs;
     renderPublished();
     renderSniffer(data.sniffer_diff);
+    renderRenamePreview(data.sort?.rename_preview || []);
     renderLogs();
     setStatus(dryRun ? `预览通过：共 ${data.sort.node_count} 节点` : `发布成功：共 ${data.sort.node_count} 节点`);
   } catch (err) {
@@ -207,19 +311,11 @@ async function bootstrap() {
   state.logs = data.logs;
   state.publicBaseUrl = data.public_base_url || '';
 
-  document.getElementById('opt-prefix').checked = !!data.defaults.add_prefix;
-  document.getElementById('opt-rename').checked = !!data.defaults.deep_rename;
-
-  if (data.links.nodequality_url) {
-    const a = document.getElementById('link-nq');
-    a.href = data.links.nodequality_url;
-    a.classList.remove('d-none');
+  if (data.ui_settings && window.CPThemes) {
+    window.CPThemes.applyTheme(data.ui_settings.style, data.ui_settings.skin, true);
   }
-  if (data.links.router_url) {
-    const a = document.getElementById('link-router');
-    a.href = data.links.router_url;
-    a.classList.remove('d-none');
-  }
+  applyPipelineSettingsToForm(data.pipeline_settings);
+  renderLinks(data.links);
   document.getElementById('phase2-box').textContent = data.router_phase2?.note || '';
 
   renderSources();
@@ -230,6 +326,19 @@ async function bootstrap() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.CPThemes) {
+    window.CPThemes.mountPicker(document.getElementById('btn-theme'), async (applied) => {
+      if (!state.csrf) return;
+      try {
+        await api('/api/settings/ui', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(applied),
+        });
+      } catch (_e) {}
+    });
+  }
+
   bootstrap().catch((err) => setStatus(err.message, true));
 
   const dz = document.getElementById('drop-zone');
@@ -263,6 +372,8 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSources();
   });
 
+  document.getElementById('btn-save-pipeline').addEventListener('click', () => savePipelineSettings().catch((e) => setStatus(e.message, true)));
+  document.getElementById('btn-save-links').addEventListener('click', () => savePipelineSettings().catch((e) => setStatus(e.message, true)));
   document.getElementById('btn-preview').addEventListener('click', () => runPipeline(true));
   document.getElementById('btn-publish').addEventListener('click', () => runPipeline(false));
 

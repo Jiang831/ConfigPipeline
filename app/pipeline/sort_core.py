@@ -71,6 +71,10 @@ def organize_sources(
     add_prefix: bool = True,
     deep_rename: bool = True,
     filter_info_nodes: bool = True,
+    emoji_replace: bool = True,
+    extra_filter_keywords: list[str] | None = None,
+    custom_prefix_rules: list[dict[str, Any]] | None = None,
+    rename_options: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Resolve, filter, optionally optimize names, prefix, and emit QPC-NODE-HANDOFF:1."""
     if not sources_input:
@@ -78,8 +82,22 @@ def organize_sources(
 
     tables_dir = Path(templates_dir) / "tables"
     filter_kws = _load_filter_keywords(tables_dir) if filter_info_nodes else []
-    emoji_rules = _load_emoji_map(tables_dir)
+    if filter_info_nodes and extra_filter_keywords:
+        for kw in extra_filter_keywords:
+            s = str(kw).strip()
+            if s and s not in filter_kws:
+                filter_kws.append(s)
+    emoji_rules = _load_emoji_map(tables_dir) if emoji_replace else []
     prefix_cfg = load_prefix_config(private_dir)
+    if custom_prefix_rules:
+        merged_rules = list(prefix_cfg.get("rules") or [])
+        for r in custom_prefix_rules:
+            if isinstance(r, dict) and r.get("prefix") and r.get("keywords"):
+                merged_rules.append(r)
+                pref = str(r["prefix"]).strip()
+                if pref and pref not in prefix_cfg["options"]:
+                    prefix_cfg["options"].append(pref)
+        prefix_cfg["rules"] = merged_rules
     known_prefixes = list(prefix_cfg.get("options") or [])
 
     merged_proxies: list[dict[str, Any]] = []
@@ -157,7 +175,15 @@ def organize_sources(
             kept.append(p_copy)
 
         if deep_rename and kept:
-            kept, previews, _ = optimize_proxy_names(kept)
+            ropts = rename_options or {}
+            kept, previews, _ = optimize_proxy_names(
+                kept,
+                enable_region_recognition=bool(ropts.get("enable_region_recognition", True)),
+                enable_server_assist=bool(ropts.get("enable_server_assist", True)),
+                name_template=str(ropts.get("name_template") or "地区优先"),
+                keep_protocol_tag=bool(ropts.get("keep_protocol_tag", True)),
+                dedup_mode=str(ropts.get("dedup_mode") or "自动追加序号"),
+            )
             all_rename_previews.extend(previews)
 
         added_count = 0

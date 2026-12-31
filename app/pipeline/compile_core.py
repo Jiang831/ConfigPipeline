@@ -118,6 +118,10 @@ def compile_configs(
     api_secret: str = "",
     private_dir: Path | None = None,
     selected_targets: list[str] | None = None,
+    rule_set_profile: str = "none",
+    tailscale_hostname: str = "",
+    tailscale_remote_subnets: list[str] | None = None,
+    tailscale_auth_key: str = "",
 ) -> dict[str, Any]:
     targets = [t for t in (selected_targets or list(ALL_TARGETS)) if t in TARGET_TO_FILENAME]
     if not targets:
@@ -146,6 +150,28 @@ def compile_configs(
                 if ts_cfg.get("auth_key"):
                     ti["auth_key"] = str(ts_cfg["auth_key"])
                 tgt_file.write_text(yaml.safe_dump(tgt_obj, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+        # Apply UI / persisted Tailscale overrides if provided
+        if tailscale_hostname or tailscale_remote_subnets is not None or tailscale_auth_key:
+            tgt_file = comp_dir / "targets" / "clash_meta_mobile" / "target.yaml"
+            tgt_obj = yaml.safe_load(tgt_file.read_text(encoding="utf-8")) or {}
+            ti = tgt_obj.setdefault("tailscale_integration", {})
+            if tailscale_hostname.strip():
+                ti["hostname"] = tailscale_hostname.strip()
+            if tailscale_remote_subnets is not None:
+                ti["remote_subnets"] = [str(x).strip() for x in tailscale_remote_subnets if str(x).strip()]
+            if tailscale_auth_key.strip():
+                ti["auth_key"] = tailscale_auth_key.strip()
+            tgt_file.write_text(yaml.safe_dump(tgt_obj, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+        # Apply rule_set_profile override
+        rp_file = comp_dir / "common" / "rule_profiles.yaml"
+        if rp_file.is_file() and rule_set_profile:
+            rp_obj = yaml.safe_load(rp_file.read_text(encoding="utf-8")) or {}
+            profiles = rp_obj.get("profiles") or {}
+            if rule_set_profile in profiles:
+                rp_obj["active_profile"] = rule_set_profile
+                rp_file.write_text(yaml.safe_dump(rp_obj, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
         contract = inspect_personal_rules(publish_dir, public_base_url, init_missing=False)
         import json
