@@ -1,7 +1,7 @@
 # ConfigPipeline — 可选 Macvlan 独立局域网 IP 部署模板
 services:
   config-pipeline:
-    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.0.1-enhanced}
+    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.0.2-enhanced}
     container_name: ${CP_CONTAINER_NAME:-config-pipeline}
     restart: unless-stopped
     init: true
@@ -41,6 +41,11 @@ services:
     pids_limit: 128
     mem_limit: 768m
     stop_grace_period: 25s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 networks:
   cp_lan:

@@ -44,6 +44,10 @@ class Settings:
     nodequality_url: str
     router_url: str
     snapshot_keep: int
+    snapshot_max_days: int
+    log_max_mb: int
+    log_backups: int
+    log_max_days: int
     default_add_prefix: bool
     default_deep_rename: bool
 
@@ -75,6 +79,10 @@ def load_settings() -> Settings:
         nodequality_url=os.environ.get("CP_NODEQUALITY_URL", "").strip(),
         router_url=os.environ.get("CP_ROUTER_URL", "").strip(),
         snapshot_keep=_env_int("CP_SNAPSHOT_KEEP", 30, minimum=5, maximum=200),
+        snapshot_max_days=_env_int("CP_SNAPSHOT_MAX_DAYS", 30, minimum=1, maximum=365),
+        log_max_mb=_env_int("CP_LOG_MAX_MB", 2, minimum=1, maximum=20),
+        log_backups=_env_int("CP_LOG_BACKUPS", 3, minimum=1, maximum=10),
+        log_max_days=_env_int("CP_LOG_MAX_DAYS", 30, minimum=1, maximum=365),
         default_add_prefix=_env_bool("CP_DEFAULT_ADD_PREFIX", True),
         default_deep_rename=_env_bool("CP_DEFAULT_DEEP_RENAME", True),
     )

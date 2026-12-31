@@ -6,12 +6,12 @@
 
 services:
   config-pipeline:
-    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.0.1-enhanced}
+    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.0.2-enhanced}
     container_name: ${CP_CONTAINER_NAME:-config-pipeline}
     labels:
       org.opencontainers.image.title: ConfigPipeline
-      org.opencontainers.image.version: "1.0.1"
-      org.opencontainers.image.revision: "20261231.2"
+      org.opencontainers.image.version: "1.0.2"
+      org.opencontainers.image.revision: "20261231.3"
     restart: unless-stopped
     init: true
 
@@ -39,6 +39,10 @@ services:
       CP_NODEQUALITY_URL: ${CP_NODEQUALITY_URL:-}
       CP_ROUTER_URL: ${CP_ROUTER_URL:-}
       CP_SNAPSHOT_KEEP: ${CP_SNAPSHOT_KEEP:-30}
+      CP_SNAPSHOT_MAX_DAYS: ${CP_SNAPSHOT_MAX_DAYS:-30}
+      CP_LOG_MAX_MB: ${CP_LOG_MAX_MB:-2}
+      CP_LOG_BACKUPS: ${CP_LOG_BACKUPS:-3}
+      CP_LOG_MAX_DAYS: ${CP_LOG_MAX_DAYS:-30}
       CP_DEFAULT_ADD_PREFIX: ${CP_DEFAULT_ADD_PREFIX:-true}
       CP_DEFAULT_DEEP_RENAME: ${CP_DEFAULT_DEEP_RENAME:-true}
 
@@ -55,3 +59,8 @@ services:
     pids_limit: 128
     mem_limit: 768m
     stop_grace_period: 25s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

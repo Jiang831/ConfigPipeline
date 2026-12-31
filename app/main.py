@@ -33,6 +33,7 @@ from app.auth import (
 )
 from app.config import Settings, load_settings
 from app.core_manager import CoreManager
+from app.log_store import PipelineLogStore
 from app.pipeline.compile_core import ALL_TARGETS, compile_configs, inspect_personal_rules
 from app.pipeline.gate import compute_sniffer_diff, run_mihomo_test, verify_topology_parity
 from app.pipeline.ingest import IngestStore
@@ -77,7 +78,12 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     db_path = settings.data_dir / "configpipeline.db"
     db_lock = threading.Lock()
     run_lock = threading.Lock()
-    log_buffer: list[dict[str, Any]] = []
+    log_store = PipelineLogStore(
+        settings.data_dir,
+        max_mb=settings.log_max_mb,
+        backup_count=settings.log_backups,
+        max_days=settings.log_max_days,
+    )
 
     def connect() -> sqlite3.Connection:
         conn = sqlite3.connect(str(db_path), timeout=15, check_same_thread=False)
@@ -85,15 +91,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         return conn
 
     def append_log(level: str, stage: str, msg: str) -> None:
-        entry = {
-            "ts": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "level": level,
-            "stage": stage,
-            "msg": msg,
-        }
-        log_buffer.append(entry)
-        if len(log_buffer) > 300:
-            del log_buffer[:-300]
+        log_store.append(level, stage, msg)
 
     with db_lock:
         with connect() as conn:
@@ -195,7 +193,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             "personal_rules": inspect_personal_rules(settings.publish_dir, settings.public_base_url, init_missing=False),
             "core": core_mgr.inspect_status(),
             "router_phase2": router_client.status(),
-            "logs": log_buffer[-120:],
+            "logs": log_store.recent(120),
         }
 
     @app.post("/api/sources/upload")
@@ -334,6 +332,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
                     topology_text=compile_res["topology_text"],
                     public_base_url=settings.public_base_url,
                     snapshot_keep=settings.snapshot_keep,
+                    snapshot_max_days=settings.snapshot_max_days,
                     summary_meta={
                         "node_count": sort_res["node_count"],
                         "airports": [s["prefix"] for s in sort_res["sources_stats"]],
@@ -361,7 +360,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
                 "publish": pub_res,
                 "published": current_published_status(settings.publish_dir, settings.public_base_url),
                 "snapshots": list_snapshots(settings.data_dir)[:15],
-                "logs": log_buffer[-120:],
+                "logs": log_store.recent(120),
             }
         except HTTPException:
             raise
@@ -384,7 +383,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
                 "ok": True,
                 "result": res,
                 "published": current_published_status(settings.publish_dir, settings.public_base_url),
-                "logs": log_buffer[-120:],
+                "logs": log_store.recent(120),
             }
         except Exception as exc:
             append_log("ERROR", "rollback", str(exc))

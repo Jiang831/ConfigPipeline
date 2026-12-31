@@ -1,7 +1,7 @@
 # ConfigPipeline — 本地源码构建叠加文件
 services:
   config-pipeline:
-    image: ${CP_LOCAL_IMAGE:-local/config-pipeline:1.0.1}
+    image: ${CP_LOCAL_IMAGE:-local/config-pipeline:1.0.2}
     build:
       context: .
       dockerfile: Dockerfile

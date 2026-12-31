@@ -95,6 +95,7 @@ def publish_outputs(
     topology_text: str,
     public_base_url: str = "",
     snapshot_keep: int = 30,
+    snapshot_max_days: int = 30,
     summary_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Snapshot previous targets, atomically write new outputs (topology strictly after gateway)."""
@@ -122,11 +123,19 @@ def publish_outputs(
     }
     (snap_dir / "meta.json").write_text(json.dumps(snap_meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Prune old snapshots beyond snapshot_keep
+    # Prune old snapshots beyond snapshot_keep OR older than snapshot_max_days (always keep >= 3 newest)
     snap_root = Path(data_dir) / "snapshots"
     all_snaps = sorted([d for d in snap_root.iterdir() if d.is_dir()])
-    for old_dir in all_snaps[:-snapshot_keep]:
-        shutil.rmtree(old_dir, ignore_errors=True)
+    min_floor = 3
+    keep_by_count = set(all_snaps[-max(min_floor, snapshot_keep):])
+    cutoff = time.time() - (max(1, snapshot_max_days) * 86400)
+    newest_floor = set(all_snaps[-min_floor:])
+    for d in all_snaps:
+        if d in newest_floor:
+            continue
+        expired = d.stat().st_mtime < cutoff
+        if (d not in keep_by_count) or expired:
+            shutil.rmtree(d, ignore_errors=True)
 
     # 2. Publish YAMLs first; topology strictly after gateway.yaml succeeds
     published: list[dict[str, Any]] = []
