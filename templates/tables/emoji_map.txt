@@ -1,0 +1,11 @@
+-专线,-IPLC,-IEPL,-企业专线,专线,IPLC,IEPL,企业专线:⚡
+-住宅,-住宅IP,-家宽,-家庭宽带,住宅,住宅IP,家宽,家庭宽带:🏠
+-中继,-中转,-落地,-Relay,中继,中转,落地,Relay:🔁
+-解锁,-Unlock,解锁,Unlock:🔓
+-流媒体,-Streaming,流媒体,Streaming:📺
+-游戏,-Gaming,-电竞,游戏,Gaming,电竞:🎮
+-直连,-Direct,直连,Direct:➡️
+-双ISP,-双 ISP,-DualISP,-Dual ISP,双ISP,双 ISP,DualISP,Dual ISP:🔀
+-原生IP,-原生 IP,-NativeIP,-Native IP,原生IP,原生 IP,NativeIP,Native IP:📍
+-商宽,-商业宽带,-商务宽带,商宽,商业宽带,商务宽带:💼
+-IDC,-数据中心,-机房,-Datacenter,-Data Center,IDC,数据中心,机房,Datacenter,Data Center:🗄️

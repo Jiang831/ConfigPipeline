@@ -1,0 +1,13 @@
+# OpenClash 软路由运行时差异｜TUN / 路由表 / 防火墙 / GeoData 生命周期由 OpenClash 管理。
+# IPv6 采用安全默认关闭；当前 OpenClash 官方仍不建议路由场景默认开启 IPv6。
+# 网关侧关闭 sniffer.override-destination，避免改写局域网终端 443 伪装 SNI（Reality/Trojan 等）代理握手目标。
+allow-lan: true
+bind-address: '*'
+external-controller: 0.0.0.0:9090
+ipv6: false
+geo-auto-update: false
+sniffer:
+  override-destination: false
+dns:
+  listen: 0.0.0.0:1053
+  ipv6: false

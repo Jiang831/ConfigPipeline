@@ -1,0 +1,57 @@
+# ConfigPipeline — 通用 Docker Compose 部署（Bridge 模式，推荐）
+# 使用方式：
+#   1. cp .env.example .env 并按本机实际目录、UID/GID、发布地址填写
+#   2. 本地构建启动：docker compose -f compose.yml -f compose.build.yml up -d --build
+#   3. 如需 Macvlan 独立局域网 IP：请改用 compose.macvlan.yml
+
+services:
+  config-pipeline:
+    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.0.0-enhanced}
+    container_name: ${CP_CONTAINER_NAME:-config-pipeline}
+    labels:
+      org.opencontainers.image.title: ConfigPipeline
+      org.opencontainers.image.version: "1.0.0"
+      org.opencontainers.image.revision: "20261231.1"
+    restart: unless-stopped
+    init: true
+
+    ports:
+      - "${CP_WEB_PORT:-58095}:58095"
+
+    dns:
+      - ${CP_DNS_PRIMARY:-223.5.5.5}
+      - ${CP_DNS_SECONDARY:-1.12.12.12}
+
+    user: "${CP_UID:-1000}:${CP_GID:-1000}"
+
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      CP_USERNAME: ${CP_USERNAME:-root}
+      CP_PASSWORD: ${CP_PASSWORD:-}
+      CP_PUBLIC_BASE_URL: ${CP_PUBLIC_BASE_URL:-}
+      CP_AUTO_SYNC_CORE: ${CP_AUTO_SYNC_CORE:-true}
+      CP_CORE_FEED_DIR: ${CP_CORE_FEED_DIR:-/publish/updates/openclash}
+      CP_CORE_FEED_URL: ${CP_CORE_FEED_URL:-}
+      CP_CORE_PUBKEY_PATH: ${CP_CORE_PUBKEY_PATH:-/private/publisher.pub}
+      CP_MIHOMO_BAKED_BIN: ${CP_MIHOMO_BAKED_BIN:-/usr/local/bin/mihomo}
+      CP_MATCH_BIN: ${CP_MATCH_BIN:-/private/match-linux-amd64}
+      CP_API_SECRET: ${CP_API_SECRET:-}
+      CP_NODEQUALITY_URL: ${CP_NODEQUALITY_URL:-}
+      CP_ROUTER_URL: ${CP_ROUTER_URL:-}
+      CP_SNAPSHOT_KEEP: ${CP_SNAPSHOT_KEEP:-30}
+      CP_DEFAULT_ADD_PREFIX: ${CP_DEFAULT_ADD_PREFIX:-true}
+      CP_DEFAULT_DEEP_RENAME: ${CP_DEFAULT_DEEP_RENAME:-true}
+
+    volumes:
+      - ${CP_PUBLISH_DIR:-./publish}:/publish:rw
+      - ${CP_DATA_DIR:-./data}:/data:rw
+      - ${CP_INBOX_DIR:-./inbox}:/inbox:rw
+      - ${CP_PRIVATE_DIR:-./private}:/private:ro
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 768m
+    stop_grace_period: 25s

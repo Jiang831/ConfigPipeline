@@ -1,0 +1,24 @@
+schema_version: 2
+action_id: ProxyConfigBuilderMihomo
+action_version: 9.3.32
+minimum_required_version: 1.19.28
+mihomo_baseline_version: 1.19.28
+tested_stable_version: 1.19.30
+runtime_requirement: Mihomo >= 1.19.28
+verified_at: '2026-09-15'
+component_schema_version: 6
+capability_schema_version: 2
+runtime_targets:
+  openclash_router:
+    client: OpenClash
+    verified_client_version: 0.47.156
+    ipv6_default: 'off'
+    geodata_owner: OpenClash
+    tun_owner: OpenClash
+  clash_meta_mobile:
+    client: Clash Meta for Android
+    verified_client_version: 2.11.33
+    kernel_channel: android-real
+    ipv6_default: 'off'
+    geodata_owner: Mihomo/CMFA
+    tun_owner: CMFA VPNService

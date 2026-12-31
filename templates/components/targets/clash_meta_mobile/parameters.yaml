@@ -1,0 +1,35 @@
+# Clash Meta for Android 运行时｜Android VPNService/TUN 由 CMFA 自身负责。
+# 注意：“绕过私人局域网”属于 CMFA App/VpnService 层开关，YAML 无法替代或自动切换。
+# 日常在家庭/办公室局域网建议开启；外出需要直接访问远端 44/88 私网时临时关闭。
+# IPv6 采用安全默认关闭；GeoData 没有 OpenClash 外部管理层，因此保留 Mihomo 自动更新。
+# 终端采用 198.19.0.1/16 与旁路由 198.18.0.1/16 错开，且 DNS 全面采用 IP-DoH 避免被旁路由 UDP/53 劫持。
+allow-lan: false
+bind-address: 127.0.0.1
+external-controller: 127.0.0.1:9090
+ipv6: false
+geo-auto-update: true
+tun:
+  enable: true
+  stack: system
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: true
+  dns-hijack:
+  - any:53
+  - tcp://any:53
+dns:
+  listen: 127.0.0.1:1053
+  ipv6: false
+  fake-ip-range: 198.19.0.1/16
+  default-nameserver:
+  - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
+  nameserver:
+  - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
+  proxy-server-nameserver:
+  - https://223.5.5.5/dns-query#disable-ipv6=true
+  - https://1.12.12.12/dns-query#disable-ipv6=true
+  direct-nameserver:
+  - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query

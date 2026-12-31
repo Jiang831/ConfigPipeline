@@ -1,0 +1,14 @@
+# ConfigPipeline — 本地源码构建叠加文件
+services:
+  config-pipeline:
+    image: ${CP_LOCAL_IMAGE:-local/config-pipeline:1.0.0}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MIHOMO_TAG: ${MIHOMO_TAG:-latest}
+        MIHOMO_CORE_URL: ${MIHOMO_CORE_URL:-https://github.com/Jiang831/Mihomo-Tailscale-Core/releases/download/v1.0.15/clash-linux-amd64-v1.tar.gz}
+        MIHOMO_CORE_FALLBACK_URL: ${MIHOMO_CORE_FALLBACK_URL:-}
+        MIHOMO_CORE_SHA256: ${MIHOMO_CORE_SHA256:-60257f0ef94d7f7268c1791e6d2a1780936f25004523e449b141be931085400f}
+        MIHOMO_CORE_BIN_SHA256: ${MIHOMO_CORE_BIN_SHA256:-f38f8710bfe80003c21dff5339d7f3fc6618b22e7adaf7775cb3508e69748027}
+      pull: false

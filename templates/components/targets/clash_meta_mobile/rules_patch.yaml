@@ -1,0 +1,12 @@
+schema_version: 1
+remove_ids: []
+replace: []
+prepend:
+- id: target-ntp-udp-123
+  type: AND
+  policy: DIRECT
+  values:
+  - ((NETWORK,UDP),(DST-PORT,123))
+append: []
+native_prepend: []
+native_append: []

@@ -1,0 +1,252 @@
+AD|安道尔|Andorra|AD|AND|Principality of Andorra|安道尔公国
+AE|阿联酋|United Arab Emirates|AE|ARE|阿聯酋|UAE
+AF|阿富汗|Afghanistan|AF|AFG|Islamic Republic of Afghanistan|阿富汗伊斯兰共和国
+AG|安提瓜和巴布达|Antigua and Barbuda|AG|ATG
+AI|安圭拉|Anguilla|AI|AIA
+AL|阿尔巴尼亚|Albania|AL|ALB|Republic of Albania|阿尔巴尼亚共和国
+AM|亚美尼亚|Armenia|AM|ARM|Republic of Armenia|亚美尼亚共和国
+AO|安哥拉|Angola|AO|AGO|Republic of Angola|安哥拉共和国
+AQ|南极洲|Antarctica|AQ|ATA
+AR|阿根廷|Argentina|AR|ARG|Argentine Republic|阿根廷共和国
+AS|美属萨摩亚|American Samoa|AS|ASM
+AT|奥地利|Austria|AT|AUT|Republic of Austria|奥地利共和国
+AU|澳大利亚|Australia|AU|AUS
+AW|阿鲁巴|Aruba|AW|ABW
+AX|奥兰群岛|Åland Islands|AX|ALA
+AZ|阿塞拜疆|Azerbaijan|AZ|AZE|Republic of Azerbaijan|阿塞拜疆共和国
+BA|波斯尼亚和黑塞哥维那|Bosnia and Herzegovina|BA|BIH|Republic of Bosnia and Herzegovina|波斯尼亚和黑塞哥维那共和国
+BB|巴巴多斯|Barbados|BB|BRB
+BD|孟加拉|Bangladesh|BD|BGD|People's Republic of Bangladesh|孟加拉人民共和国
+BE|比利时|Belgium|BE|BEL|Kingdom of Belgium|比利时王国
+BF|布基纳法索|Burkina Faso|BF|BFA
+BG|保加利亚|Bulgaria|BG|BGR|Republic of Bulgaria|保加利亚共和国
+BH|巴林|Bahrain|BH|BHR|Kingdom of Bahrain|巴林王国
+BI|布隆迪|Burundi|BI|BDI|Republic of Burundi|布隆迪共和国
+BJ|贝宁|Benin|BJ|BEN|Republic of Benin|贝宁共和国
+BL|圣巴泰勒米岛|Saint Barthélemy|BL|BLM
+BM|百慕大|Bermuda|BM|BMU
+BN|文莱|Brunei Darussalam|BN|BRN|Brunei
+BO|玻利维亚共和国|Bolivia, Plurinational State of|BO|BOL|Plurinational State of Bolivia|Bolivia|波利维亚|玻利维亚
+BQ|博奈尔、圣尤斯特歇斯岛和萨巴|Bonaire, Sint Eustatius and Saba|BQ|BES
+BR|巴西|Brazil|BR|BRA|Federative Republic of Brazil|巴西联邦共和国
+BS|巴哈马|Bahamas|BS|BHS|Commonwealth of the Bahamas|巴哈马国
+BT|不丹|Bhutan|BT|BTN|Kingdom of Bhutan|不丹王国
+BV|布维群岛|Bouvet Island|BV|BVT
+BW|博兹瓦那|Botswana|BW|BWA|Republic of Botswana|博兹瓦那共和国
+BY|白俄罗斯|Belarus|BY|BLR|Republic of Belarus|白俄罗斯共和国
+BZ|伯利兹|Belize|BZ|BLZ
+CA|加拿大|Canada|CA|CAN
+CC|科科斯群岛|Cocos (Keeling) Islands|CC|CCK
+CD|刚果民主共和国|Congo, The Democratic Republic of the|CD|COD|刚果金|民主刚果|DR Congo
+CF|中非|Central African Republic|CF|CAF
+CG|刚果|Congo|CG|COG|Republic of the Congo|刚果共和国|刚果布
+CH|瑞士|Switzerland|CH|CHE|Swiss Confederation|瑞士联邦
+CI|科特迪瓦|Côte d'Ivoire|CI|CIV|Republic of Côte d'Ivoire|科特迪瓦共和国|象牙海岸|Ivory Coast
+CK|库克群岛|Cook Islands|CK|COK
+CL|智利|Chile|CL|CHL|Republic of Chile|智利共和国
+CM|喀麦隆|Cameroon|CM|CMR|Republic of Cameroon|喀麦隆共和国
+CN|中国|China|CN|CHN|People's Republic of China|中华人民共和国|中国大陆|大陆|PRC
+CO|哥伦比亚|Colombia|CO|COL|Republic of Colombia|哥伦比亚共和国
+CR|哥斯达黎加|Costa Rica|CR|CRI|Republic of Costa Rica|哥斯达黎加共和国
+CU|古巴|Cuba|CU|CUB|Republic of Cuba|古巴共和国
+CV|佛得角|Cabo Verde|CV|CPV|Republic of Cabo Verde|佛得角共和国|Cape Verde
+CW|库拉索|Curaçao|CW|CUW
+CX|圣诞岛|Christmas Island|CX|CXR
+CY|塞浦路斯|Cyprus|CY|CYP|Republic of Cyprus|塞浦路斯共和国
+CZ|捷克|Czechia|CZ|CZE|Czech Republic|捷克共和国
+DE|德国|Germany|DE|DEU|Federal Republic of Germany|德意志联邦共和国
+DJ|吉布提|Djibouti|DJ|DJI|Republic of Djibouti|吉布提共和国
+DK|丹麦|Denmark|DK|DNK|Kingdom of Denmark|丹麦王国
+DM|多米尼克|Dominica|DM|DMA|Commonwealth of Dominica|米尼克共和国
+DO|多米尼加共和国|Dominican Republic|DO|DOM
+DZ|阿尔及利亚|Algeria|DZ|DZA|People's Democratic Republic of Algeria|阿尔及利亚人民民主共和国
+EC|厄瓜多尔|Ecuador|EC|ECU|Republic of Ecuador|厄瓜多尔共和国
+EE|爱沙尼亚|Estonia|EE|EST|Republic of Estonia|爱沙尼亚共和国
+EG|埃及|Egypt|EG|EGY|Arab Republic of Egypt|阿拉伯埃及共和国
+EH|西撒哈拉|Western Sahara|EH|ESH
+ER|厄立特里亚|Eritrea|ER|ERI|the State of Eritrea|厄立特里亚国
+ES|西班牙|Spain|ES|ESP|Kingdom of Spain|西班牙王国
+ET|埃塞俄比亚|Ethiopia|ET|ETH|Federal Democratic Republic of Ethiopia|埃塞俄比亚联邦民主共和国
+FI|芬兰|Finland|FI|FIN|Republic of Finland|芬兰共和国
+FJ|斐济|Fiji|FJ|FJI|Republic of Fiji|斐济共和国
+FK|福克兰群岛(马尔维纳斯)|Falkland Islands (Malvinas)|FK|FLK
+FM|密克罗尼西亚|Micronesia, Federated States of|FM|FSM|Federated States of Micronesia|密克罗尼西亚联邦
+FO|法罗群岛|Faroe Islands|FO|FRO
+FR|法国|France|FR|FRA|French Republic|法兰西共和国
+GA|加蓬|Gabon|GA|GAB|Gabonese Republic|加蓬共和国
+GB|英国|United Kingdom|GB|GBR|United Kingdom of Great Britain and Northern Ireland|大不列颠及北爱尔兰联合王国|UK|英格兰|Great Britain|Britain
+GD|格林纳达|Grenada|GD|GRD
+GE|格鲁吉亚|Georgia|GE|GEO
+GF|法属圭亚那|French Guiana|GF|GUF
+GG|根西岛|Guernsey|GG|GGY
+GH|加纳|Ghana|GH|GHA|Republic of Ghana|加纳共和国
+GI|直布罗陀|Gibraltar|GI|GIB
+GL|格陵兰|Greenland|GL|GRL
+GM|冈比亚|Gambia|GM|GMB|Republic of the Gambia|冈比亚共和国
+GN|几内亚|Guinea|GN|GIN|Republic of Guinea|几内亚共和国
+GP|瓜德罗普|Guadeloupe|GP|GLP
+GQ|赤道几内亚|Equatorial Guinea|GQ|GNQ|Republic of Equatorial Guinea|赤道几内亚共和国
+GR|希腊|Greece|GR|GRC|Hellenic Republic|希腊共和国
+GS|南乔治亚岛和南桑德韦奇岛|South Georgia and the South Sandwich Islands|GS|SGS
+GT|瓜地马拉|Guatemala|GT|GTM|Republic of Guatemala|瓜地马拉共和国
+GU|关岛|Guam|GU|GUM
+GW|几内亚比绍|Guinea-Bissau|GW|GNB|Republic of Guinea-Bissau|几内亚比绍共和国
+GY|圭亚那|Guyana|GY|GUY|Republic of Guyana|圭亚那共和国
+HK|香港|Hong Kong|HK|HKG|Hong Kong Special Administrative Region of China|中国香港特别行政区|中国香港|中國香港|香港地区|香港特区|Hong Kong SAR
+HM|赫德岛与麦克唐纳群岛|Heard Island and McDonald Islands|HM|HMD
+HN|洪都拉斯|Honduras|HN|HND|Republic of Honduras|洪都拉斯共和国
+HR|克罗地亚|Croatia|HR|HRV|Republic of Croatia|克罗地亚共和国
+HT|海地|Haiti|HT|HTI|Republic of Haiti|海地共和国
+HU|匈牙利|Hungary|HU|HUN
+ID|印度尼西亚|Indonesia|ID|IDN|Republic of Indonesia|印度尼西亚共和国
+IE|爱尔兰|Ireland|IE|IRL
+IL|以色列|Israel|IL|ISR|State of Israel|以色列国
+IM|曼岛|Isle of Man|IM|IMN
+IN|印度|India|IN|IND|Republic of India|印度共和国
+IO|英属印度洋领地|British Indian Ocean Territory|IO|IOT
+IQ|伊拉克|Iraq|IQ|IRQ|Republic of Iraq|伊拉克共和国
+IR|伊朗伊斯兰共和国|Iran, Islamic Republic of|IR|IRN|Islamic Republic of Iran|Iran|伊朗
+IS|冰岛|Iceland|IS|ISL|Republic of Iceland|冰岛共和国
+IT|意大利|Italy|IT|ITA|Italian Republic|意大利共和国
+JE|泽西岛|Jersey|JE|JEY
+JM|牙买加|Jamaica|JM|JAM
+JO|约旦|Jordan|JO|JOR|Hashemite Kingdom of Jordan|约旦哈希姆王国
+JP|日本|Japan|JP|JPN
+KE|肯尼亚|Kenya|KE|KEN|Republic of Kenya|肯尼亚共和国
+KG|吉尔吉斯坦|Kyrgyzstan|KG|KGZ|Kyrgyz Republic|吉尔吉斯共和国
+KH|柬埔寨|Cambodia|KH|KHM|Kingdom of Cambodia|柬埔寨王国
+KI|基里巴斯|Kiribati|KI|KIR|Republic of Kiribati|基里巴斯共和国
+KM|科摩罗|Comoros|KM|COM|Union of the Comoros|科摩罗联邦
+KN|圣基茨和尼维斯|Saint Kitts and Nevis|KN|KNA
+KP|朝鲜|朝鲜民主主义人民共和国|Korea, Democratic People's Republic of|KP|PRK|Democratic People's Republic of Korea|North Korea|朝鮮|北韩|北韓
+KR|韩国|大韩民国|Korea, Republic of|KR|KOR|South Korea|韓國|南韩|南韓
+KW|科威特|Kuwait|KW|KWT|State of Kuwait|科威特国
+KY|开曼群岛|Cayman Islands|KY|CYM
+KZ|哈萨克斯坦|Kazakhstan|KZ|KAZ|Republic of Kazakhstan|哈萨克斯坦共和国
+LA|老挝人民民主共和国|Lao People's Democratic Republic|LA|LAO|Laos|老挝|寮国
+LB|黎巴嫩|Lebanon|LB|LBN|Lebanese Republic|黎巴嫩共和国
+LC|圣路西亚|Saint Lucia|LC|LCA
+LI|列支敦士登|Liechtenstein|LI|LIE|Principality of Liechtenstein|列支敦士登公国
+LK|斯里兰卡|Sri Lanka|LK|LKA|Democratic Socialist Republic of Sri Lanka|斯里兰卡民主社会主义共和国
+LR|利比里亚|Liberia|LR|LBR|Republic of Liberia|利比里亚共和国
+LS|莱索托|Lesotho|LS|LSO|Kingdom of Lesotho|莱索托王国
+LT|立陶宛|Lithuania|LT|LTU|Republic of Lithuania|立陶宛共和国
+LU|卢森堡|Luxembourg|LU|LUX|Grand Duchy of Luxembourg|卢森堡大公国
+LV|拉脱维亚|Latvia|LV|LVA|Republic of Latvia|拉脱维亚共和国
+LY|利比亚|Libya|LY|LBY
+MA|摩洛哥|Morocco|MA|MAR|Kingdom of Morocco|摩洛哥王国
+MC|摩纳哥|Monaco|MC|MCO|Principality of Monaco|摩纳哥公国
+MD|摩尔多瓦共和国|Moldova, Republic of|MD|MDA|Republic of Moldova|Moldova|摩尔多瓦
+ME|黑山|Montenegro|ME|MNE
+MF|法属圣马丁|Saint Martin (French part)|MF|MAF
+MG|马达加斯加|Madagascar|MG|MDG|Republic of Madagascar|马达加斯加共和国
+MH|马绍尔群岛|Marshall Islands|MH|MHL|Republic of the Marshall Islands|马绍尔群岛共和国
+MK|北马其顿|North Macedonia|MK|MKD|Republic of North Macedonia|北马其顿共和国|Macedonia
+ML|马里|Mali|ML|MLI|Republic of Mali|马里共和国
+MM|缅甸|Myanmar|MM|MMR|Republic of Myanmar|缅甸联邦共和国
+MN|蒙古|Mongolia|MN|MNG
+MO|澳门|Macao|MO|MAC|Macao Special Administrative Region of China|中国澳门特别行政区|中国澳门|中國澳門|澳门地区|澳门特区|澳門
+MP|北马里亚纳群岛|Northern Mariana Islands|MP|MNP|Commonwealth of the Northern Mariana Islands|北马里亚纳群岛自由联邦
+MQ|马提尼克|Martinique|MQ|MTQ
+MR|毛里塔尼亚|Mauritania|MR|MRT|Islamic Republic of Mauritania|毛里塔尼亚伊斯兰共和国
+MS|蒙塞拉特岛|Montserrat|MS|MSR
+MT|马尔他|Malta|MT|MLT|Republic of Malta|马尔他共和国
+MU|毛里求斯|Mauritius|MU|MUS|Republic of Mauritius|毛里求斯共和国
+MV|马尔代夫|Maldives|MV|MDV|Republic of Maldives|马尔代夫共和国
+MW|马拉维|Malawi|MW|MWI|Republic of Malawi|马拉维共和国
+MX|墨西哥|Mexico|MX|MEX|United Mexican States|墨西哥合众国
+MY|马来西亚|Malaysia|MY|MYS|马来|馬來|MAS
+MZ|莫桑比克|Mozambique|MZ|MOZ|Republic of Mozambique|莫桑比克共和国
+NA|纳米比亚|Namibia|NA|NAM|Republic of Namibia|纳米比亚共和国
+NC|新喀里多尼亚|New Caledonia|NC|NCL
+NE|尼日尔|Niger|NE|NER|Republic of the Niger|尼日尔共和国
+NF|诺福克岛|Norfolk Island|NF|NFK
+NG|尼日利亚|Nigeria|NG|NGA|Federal Republic of Nigeria|尼日利亚联邦共和国
+NI|尼加拉瓜|Nicaragua|NI|NIC|Republic of Nicaragua|尼加拉瓜共和国
+NL|荷兰|Netherlands|NL|NLD|Kingdom of the Netherlands|荷兰王国
+NO|挪威|Norway|NO|NOR|Kingdom of Norway|挪威王国
+NP|尼泊尔|Nepal|NP|NPL|Federal Democratic Republic of Nepal|尼泊尔联邦民主共和国
+NR|瑙鲁|Nauru|NR|NRU|Republic of Nauru|瑙鲁共和国
+NU|纽埃|Niue|NU|NIU
+NZ|新西兰|New Zealand|NZ|NZL
+OM|阿曼|Oman|OM|OMN|Sultanate of Oman|阿曼苏丹国
+PA|巴拿马|Panama|PA|PAN|Republic of Panama|巴拿马共和国
+PE|秘鲁|Peru|PE|PER|Republic of Peru|秘鲁共和国
+PF|法属玻利尼西亚|French Polynesia|PF|PYF
+PG|巴布亚新几内亚|Papua New Guinea|PG|PNG|Independent State of Papua New Guinea|巴布亚新几内亚独立国
+PH|菲律宾|Philippines|PH|PHL|Republic of the Philippines|菲律宾共和国
+PK|巴基斯坦|Pakistan|PK|PAK|Islamic Republic of Pakistan|巴基斯坦伊斯兰共和国
+PL|波兰|Poland|PL|POL|Republic of Poland|波兰共和国
+PM|圣皮埃尔和密克隆|Saint Pierre and Miquelon|PM|SPM
+PN|皮特克恩|Pitcairn|PN|PCN
+PR|波多黎各|Puerto Rico|PR|PRI
+PS|巴勒斯坦|Palestine, State of|PS|PSE|the State of Palestine|巴勒斯坦国|Palestine
+PT|葡萄牙|Portugal|PT|PRT|Portuguese Republic|葡萄牙共和国
+PW|帕劳|Palau|PW|PLW|Republic of Palau|帕劳共和国
+PY|巴拉圭|Paraguay|PY|PRY|Republic of Paraguay|巴拉圭共和国
+QA|卡塔尔|Qatar|QA|QAT|State of Qatar|卡塔尔国
+RE|留尼汪|Réunion|RE|REU
+RO|罗马尼亚|Romania|RO|ROU
+RS|塞尔维亚|Serbia|RS|SRB|Republic of Serbia|塞尔维亚共和国
+RU|俄罗斯|Russian Federation|RU|RUS|俄国|俄國|Russia
+RW|卢旺达|Rwanda|RW|RWA|Rwandese Republic|卢旺达共和国
+SA|沙特阿拉伯|Saudi Arabia|SA|SAU|Kingdom of Saudi Arabia|沙特阿拉伯王国
+SB|所罗门群岛|Solomon Islands|SB|SLB
+SC|塞舌尔|Seychelles|SC|SYC|Republic of Seychelles|塞舌尔共和国
+SD|苏丹|Sudan|SD|SDN|Republic of the Sudan|苏丹共和国
+SE|瑞典|Sweden|SE|SWE|Kingdom of Sweden|瑞典王国
+SG|新加坡|Singapore|SG|SGP|Republic of Singapore|新加坡共和国|狮城|獅城
+SH|圣赫勒拿-阿森松-特里斯坦达库尼亚|Saint Helena, Ascension and Tristan da Cunha|SH|SHN
+SI|斯洛文尼亚|Slovenia|SI|SVN|Republic of Slovenia|斯洛文尼亚共和国
+SJ|斯瓦尔巴特和扬马延岛|Svalbard and Jan Mayen|SJ|SJM
+SK|斯洛伐克|Slovakia|SK|SVK|Slovak Republic|斯洛伐克共和国
+SL|塞拉利昂|Sierra Leone|SL|SLE|Republic of Sierra Leone|塞拉利昂共和国
+SM|圣马力诺市|San Marino|SM|SMR|Republic of San Marino|圣马力诺共和国
+SN|塞内加尔|Senegal|SN|SEN|Republic of Senegal|塞内加尔共和国
+SO|索马里|Somalia|SO|SOM|Federal Republic of Somalia|索马里联邦共和国
+SR|苏里南|Suriname|SR|SUR|Republic of Suriname|苏里南共和国
+SS|南苏丹|South Sudan|SS|SSD|Republic of South Sudan|南苏丹共和国
+ST|圣多美和普林西比|Sao Tome and Principe|ST|STP|Democratic Republic of Sao Tome and Principe|圣多美和普林西比民主共和国
+SV|萨尔瓦多|El Salvador|SV|SLV|Republic of El Salvador|萨尔瓦多共和国
+SX|荷属圣马丁|Sint Maarten (Dutch part)|SX|SXM
+SY|阿拉伯叙利亚共和国|Syrian Arab Republic|SY|SYR|Syria|叙利亚
+SZ|斯威士兰|Eswatini|SZ|SWZ|Kingdom of Eswatini|斯威士兰王国
+TC|特克斯和凯科斯群岛|Turks and Caicos Islands|TC|TCA
+TD|乍得|Chad|TD|TCD|Republic of Chad|乍得共和国
+TF|法属南半球领地|French Southern Territories|TF|ATF
+TG|多哥|Togo|TG|TGO|Togolese Republic|多哥共和国
+TH|泰国|Thailand|TH|THA|Kingdom of Thailand|泰王国
+TJ|塔吉克斯坦|Tajikistan|TJ|TJK|Republic of Tajikistan|塔吉克斯坦共和国
+TK|托克劳|Tokelau|TK|TKL
+TL|东帝汶|Timor-Leste|TL|TLS|Democratic Republic of Timor-Leste|东帝汶民主共和国
+TM|土库曼斯坦|Turkmenistan|TM|TKM
+TN|突尼斯|Tunisia|TN|TUN|Republic of Tunisia|突尼斯共和国
+TO|汤加|Tonga|TO|TON|Kingdom of Tonga|汤加王国
+TR|土耳其|Türkiye|TR|TUR|Republic of Türkiye|土耳其共和国|Turkey
+TT|特里尼达和多巴哥|Trinidad and Tobago|TT|TTO|Republic of Trinidad and Tobago|特里尼达和多巴哥共和国
+TV|图瓦卢|Tuvalu|TV|TUV
+TW|台湾|中国台湾省|Taiwan, Province of China|TW|TWN|Taiwan|台灣|中国台湾|中國台灣|中國台灣省|台湾地区|台灣地區|中国台湾地区|中國台灣地區
+TZ|坦桑尼亚|Tanzania, United Republic of|TZ|TZA|United Republic of Tanzania|坦桑尼亚联合共和国|Tanzania
+UA|乌克兰|Ukraine|UA|UKR
+UG|乌干达|Uganda|UG|UGA|Republic of Uganda|乌干达共和国
+UM|美国本土外小岛屿|United States Minor Outlying Islands|UM|UMI
+US|美国|United States|US|USA|United States of America|美利坚合众国|美利坚|美利堅
+UY|乌拉圭|Uruguay|UY|URY|Eastern Republic of Uruguay|乌拉圭东岸共和国
+UZ|乌兹别克斯坦|Uzbekistan|UZ|UZB|Republic of Uzbekistan|乌兹别克斯坦共和国
+VA|梵地冈|Holy See (Vatican City State)|VA|VAT|梵蒂冈|Vatican
+VC|圣文森特和格林纳丁斯|Saint Vincent and the Grenadines|VC|VCT
+VE|委内瑞拉玻利瓦尔共和国|Venezuela, Bolivarian Republic of|VE|VEN|Bolivarian Republic of Venezuela|Venezuela|委内瑞拉
+VG|英属维尔京群岛|Virgin Islands, British|VG|VGB|British Virgin Islands
+VI|美属维尔京群岛|Virgin Islands, U.S.|VI|VIR|Virgin Islands of the United States|美属维京群岛
+VN|越南|Viet Nam|VN|VNM|Socialist Republic of Viet Nam|越南社会主义共和国|Vietnam
+VU|瓦努阿图|Vanuatu|VU|VUT|Republic of Vanuatu|瓦努阿图共和国
+WF|瓦利斯和富图纳|Wallis and Futuna|WF|WLF
+WS|萨摩亚|Samoa|WS|WSM|Independent State of Samoa|萨摩亚独立国
+YE|也门|Yemen|YE|YEM|Republic of Yemen|也门共和国
+YT|马约特|Mayotte|YT|MYT
+ZA|南非|South Africa|ZA|ZAF|Republic of South Africa|南非共和国
+ZM|赞比亚|Zambia|ZM|ZMB|Republic of Zambia|赞比亚共和国
+ZW|津巴布韦|Zimbabwe|ZW|ZWE|Republic of Zimbabwe|津巴布韦共和国
+XK|科索沃|Kosovo
+EU|欧盟|欧洲联盟|European Union
+UN|联合国|United Nations

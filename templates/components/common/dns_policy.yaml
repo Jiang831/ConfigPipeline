@@ -1,0 +1,322 @@
+# DNS Policy｜Provider/GEOSITE + Semantic Registry + System Overlay
+# Routing 与 DNS 必须保持业务归属一致；Semantic Registry 已拥有的域名不在这里重复。
+# OpenClash 本地域由 Dnsmasq 处理；CMFA 本地域可使用 system。
+# Classical Provider 只留在 Routing，避免 nameserver-policy 的 domain-only 警告。
+schema_version: 3
+resolvers:
+  dns-direct-alidns:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  dns-direct-dohpub:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  dns-remote-google:
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
+  dns-remote-cloudflare:
+  - https://cloudflare-dns.com/dns-query
+  - https://dns.google/dns-query
+blocks:
+- id: dns-local-reverse
+  match: domain_suffix
+  action: local
+  values:
+  - in-addr.arpa
+  - ip6.arpa
+- id: dns-provider-local
+  match: rule_set
+  action: local
+  values:
+  - private
+  - lan-private
+- id: dns-fixed-reject
+  match: domain
+  action: reject
+  values:
+  - access.mypikpak.com
+  - access.mypikpak.net
+  - access.pikpak.me
+  - access.pikpakdrive.com
+- id: dns-pikpak-direct-domain
+  match: domain
+  action: direct
+  values:
+  - dav.mypikpak.com
+  - dav.mypikpak.net
+  - dl.pikpak.io
+  - dl.pikpak.site
+  - hub5u.mypikpak.com
+  - hub5p.mypikpak.com
+  - hub5pn.mypikpak.com
+  - hub5pnc.mypikpak.com
+  - hub5pr.mypikpak.com
+  - hub5emu.mypikpak.com
+  - hubciddata.mypikpak.com
+  - idx.shub.mypikpak.com
+  - hub.dcdn.mypikpak.com
+  - rp.shub.mypikpak.com
+  - dlandroid.rcv.sandai.net
+  - hub5idx.v6.shub.sandai.net
+  - hub5pn.wap.sandai.net
+  - hub5pnc.sandai.net
+  - hub5pr.v6.phub.sandai.net
+  - hubciddata.sandai.net
+  resolver: dns-direct-alidns
+- id: dns-pikpak-remote
+  match: rule_set
+  action: remote
+  values:
+  - pikpak
+  resolver: dns-remote-google
+- id: dns-system-overlay-direct-domain
+  match: domain
+  action: direct
+  values:
+  - cmcc-yz.zconnect.cn
+  - localhost.ptlogin2.qq.com
+  - localhost.weixin.qq.com
+  resolver: dns-direct-dohpub
+- id: dns-manual-compat-direct-suffix
+  match: domain_suffix
+  action: direct
+  values:
+  - iq.com
+  resolver: dns-direct-alidns
+- id: dns-provider-direct
+  match: rule_set
+  action: direct
+  values:
+  - financial-bank-cn
+  - financial-securities-cn
+  - netdisk-cn
+  - httpdns-cn
+  - public-tracker
+  - games-cn
+  - xiaomi-iot
+  - cn-domain-community
+  - cn-domain
+  resolver: dns-direct-alidns
+- id: dns-apple-ms-direct
+  match: geosite
+  action: direct
+  values:
+  - apple-cn
+  - apple@cn
+  - bing@cn
+  - microsoft@cn
+  resolver: dns-direct-alidns
+- id: dns-platform-cn-direct
+  match: geosite
+  action: direct
+  values:
+  - ebay@cn
+  - shopee@cn
+  - amazon@cn
+  - aws@cn
+  - steam@cn
+  resolver: dns-direct-alidns
+# Google 全量代理：不增加 google@cn 的国内 DNS 分流。
+- id: dns-google
+  match: geosite
+  action: remote
+  values:
+  - google
+  - youtube
+  resolver: dns-remote-google
+- id: dns-service-remote-google
+  match: geosite
+  action: remote
+  values:
+  - telegram
+  - netflix
+  - disney
+  - abema
+  - dazn
+  - deezer
+  - discoveryplus
+  - hbo
+  - kkbox
+  - kktv
+  - litv
+  - mytvsuper
+  - niconico
+  - pbs
+  - soundcloud
+  - tidal
+  - tver
+  - twitch
+  - viu
+  - tiktok
+  - spotify
+  - bahamut
+  - github
+  - onedrive
+  - amazon
+  - autodesk
+  resolver: dns-remote-google
+- id: dns-openai-shared-domain
+  match: domain
+  action: remote
+  values:
+  - cdn.workos.com
+  - forwarder.workos.com
+  - images.workoscdn.com
+  - setup.workos.com
+  - workos.imgix.net
+  - humb.apple.com
+  resolver: dns-remote-google
+- id: dns-openai-shared-suffix
+  match: domain_suffix
+  action: remote
+  values:
+  - ct.sendgrid.net
+  resolver: dns-remote-google
+- id: dns-global-infra-domain
+  match: domain
+  action: remote
+  values:
+  - challenges.cloudflare.com
+  - js.stripe.com
+  resolver: dns-remote-google
+- id: dns-global-infra-suffix
+  match: domain_suffix
+  action: remote
+  values:
+  - nel.cloudflare.com
+  - intercom.io
+  - intercomcdn.com
+  - sentry.io
+  - datadoghq.com
+  - datadoghq-browser-agent.com
+  - cloudfront.net
+  - amazonaws.com
+  resolver: dns-remote-google
+- id: dns-grammarly-remote
+  match: domain_suffix
+  action: remote
+  values:
+  - grammarly.com
+  - grammarly.io
+  resolver: dns-remote-google
+- id: dns-adobe-identity-domain
+  match: domain
+  action: remote
+  values:
+  - cc-api-data.adobe.io
+  - account.adobe.com
+  - accounts.adobe.com
+  - service.account.adobe.com
+  - api.account.adobe.com
+  - ids-proxy.account.adobe.com
+  - geo.adobe.com
+  - geo2.adobe.com
+  - p13n.adobe.io
+  - p13n-mr.adobe.io
+  - cai.adobe.io
+  - cai-identity.adobe.io
+  - federation-gateway.adobe.io
+  - delegated.identity.adobe.com
+  - adobeid-na1.services.adobe.com
+  - auth.services.adobe.com
+  resolver: dns-remote-google
+- id: dns-adobe-identity-suffix
+  match: domain_suffix
+  action: remote
+  values:
+  - adobelogin.com
+  - adobe-identity.com
+  resolver: dns-remote-google
+- id: dns-adobe-ai-domain
+  match: domain
+  action: remote
+  values:
+  - firefly.adobe.io
+  - firefly-ae.adobe.io
+  - firefly-ai.adobe.io
+  - firefly-ps.adobe.io
+  - firefly-acs.adobe.io
+  - firefly-md.adobe.io
+  - firefly-st.adobe.io
+  - firefly-api.adobe.io
+  - firefly-prerelease.adobe.io
+  - firefly-beta.adobe.io
+  - firefly-balancer.adobe.io
+  - firefly-cme-training.adobe.io
+  - firefly-cme-inference.adobe.io
+  - firefly-clio-imaging.adobe.io
+  - firefly-clio-imaging-prerelease.adobe.io
+  - firefly-3di.adobe.io
+  - firefly.adobe.com
+  - firefly-cliov2.adobe.com
+  - clio-assets.adobe.com
+  - sensei.adobe.io
+  - senseimds.adobe.io
+  - senseicore.adobe.io
+  - sensei-va6.adobe.io
+  - senseicore-ue1.adobe.io
+  - sensei-ue1.adobe.io
+  - mds-cdn.infra.adobesensei.io
+  - gensoundfx.ff.adobe.io
+  - video-v1.ff.adobe.io
+  - pre-signed-firefly-prod.s3-accelerate.amazonaws.com
+  - pre-signed-firefly-prod.s3.amazonaws.com
+  - aep-cs-blobstore-prod-va6-data.s3.amazonaws.com
+  resolver: dns-remote-google
+- id: dns-provider-remote-google
+  match: rule_set
+  action: remote
+  values:
+  - ai-global
+  - social-global
+  - games
+  - ebay
+  - shopee
+  - shopify
+  resolver: dns-remote-google
+- id: dns-overseas-ecommerce-inline-remote-suffix
+  match: domain_suffix
+  action: remote
+  values:
+  - aliexpress.com
+  - aliexpress.us
+  - aliexpress.ru
+  - lazada.com
+  - lazada.sg
+  - lazada.co.id
+  - lazada.co.th
+  - lazada.com.my
+  - lazada.com.ph
+  - lazada.vn
+  - lel.asia
+  - temu.com
+  - shein.com
+  - shein.co.uk
+  - etsy.com
+  - etsystatic.com
+  resolver: dns-remote-google
+- id: dns-tiktok-shop-remote
+  match: domain_suffix
+  action: remote
+  values:
+  - tiktokshop.com
+  resolver: dns-remote-google
+- id: dns-tiktok-shop-seller-remote
+  match: domain
+  action: remote
+  values:
+  - seller.tiktok.com
+  - seller-global.tiktok.com
+  - seller-global-us.tiktok.com
+  - seller-us-accounts.tiktok.com
+  resolver: dns-remote-google
+- id: dns-provider-remote-cloudflare
+  match: rule_set
+  action: remote
+  values:
+  - geolocation-not-cn
+  resolver: dns-remote-cloudflare
+- id: dns-pikpak-ads
+  match: rule_set
+  action: reject
+  values:
+  - pikpak-ads

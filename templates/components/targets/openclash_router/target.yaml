@@ -1,0 +1,33 @@
+schema_version: 1
+format: mihomo_yaml
+parameter_file: parameters.yaml
+rules_patch_file: rules_patch.yaml
+runtime_ownership:
+  tun: external
+  process_rules: false
+  geodata: external
+  ipv6: target-safe-default
+  dns: shared-openclash
+rule_provider_directory: ./rule_provider
+fake_ip_policy:
+  mode: blacklist
+  real_ip_rule_sets:
+  - private
+  - lan-private
+  - fakeip-filter
+  - financial-bank-cn
+  - financial-securities-cn
+  - netdisk-cn
+  - httpdns-cn
+  - public-tracker
+  - xiaomi-iot
+dns_targets:
+  local: []
+  direct:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  remote:
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
+  reject: rcode://success
+runtime_client: OpenClash

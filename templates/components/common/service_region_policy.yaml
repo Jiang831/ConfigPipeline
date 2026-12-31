@@ -1,0 +1,41 @@
+# 业务优选地区 → 单节点直达策略。
+# 说明：这里只控制“哪些国家/地区的具体节点可以直接出现在对应业务组中”，不会把所有节点灌入每个业务组。
+# 编译顺序：模板显式业务/地区组 → 本表命中的具体节点 → 其余可用地区组 → 通用回退。
+# 某地区没有节点时自动跳过；同地区节点保持输入顺序，未来可由节点质量诊断结果扩展排序。
+# Copilot 不建立独立策略组：RULE-SET,copilot 继续使用“🪟 微软海外”，由微软海外统一承载。
+schema_version: 1
+services:
+  "🤖 OpenAI":
+    direct_node_regions: [US, JP, SG, TW]
+  "🤖 Claude":
+    direct_node_regions: [US, JP, SG, UK, TW]
+  "🤖 AI聚合":
+    direct_node_regions: [US, JP, SG, UK, TW]
+  "📮 Google服务":
+    direct_node_regions: [US, JP, SG, TW, UK, FR]
+  "📺 YouTube":
+    direct_node_regions: [US, JP, TW, HK, SG, UK]
+  "🅰️ Amazon":
+    direct_node_regions: [US, JP, UK, SG, DE]
+  "☁️ 海外云盘":
+    direct_node_regions: [SG, HK, JP, US, TW]
+  "📈 海外证券":
+    direct_node_regions: [HK, SG, JP, US, UK]
+  "🧑‍💻 开发服务":
+    direct_node_regions: [HK, JP, SG, US, UK, DE]
+  "🎬 奈飞节点":
+    direct_node_regions: [US, JP, SG, HK, TW, UK]
+  "📺 Disney+":
+    direct_node_regions: [US, JP, SG, HK, TW, UK]
+  "📺 B站HMT&巴哈":
+    direct_node_regions: [TW, HK]
+  "🎵 TikTok":
+    direct_node_regions: [JP, SG, US, UK, TW]
+  "🎵 Spotify":
+    direct_node_regions: [SG, JP, US, UK, HK, TW]
+  "🍎 Apple海外":
+    direct_node_regions: [US, JP, SG, HK, TW, UK]
+  "🪟 微软海外":
+    direct_node_regions: [US, JP, SG, HK, TW, UK]
+  "🎮 游戏海外":
+    direct_node_regions: [JP, KR, HK, SG, TW, US]

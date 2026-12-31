@@ -1,0 +1,338 @@
+# ================================================================
+# 维护说明｜供人工或 AI 阅读，不参与生成校验
+# 1. 私人规则是用户测试/最终覆盖层，不自动删除或改写；已验证并正式纳管的公共业务，应从私人规则移除重复项。
+# 2. 先按业务归属判断；明确专项可优先于泛化地区分类，平台总规则放在后面兜底。
+# 3. Google 全量代理；YouTube 独立管理但默认跟随 Google。
+# 4. Apple：AppleProxy 海外专项 > Apple 国内 > Apple 海外总集；Microsoft：Copilot 海外专项 > 微软国内 > 微软海外总集。
+# 5. Amazon：中国业务 DIRECT；海外第一方生态归 Amazon；AWS / CloudFront 等共享基础设施不归 Amazon，统一复用“🤖 AI聚合”稳定海外出口。TikTok 含 Shop / Seller。
+# 6. AI：OpenAI、Claude 独立；其余 AI（含 Grok/xAI、Adobe AI、AI 模型/API 平台）归 AI聚合，不并入普通开发服务。
+# 7. Adobe：身份/地区与 AI 分开归类但统一走 AI聚合；普通 Adobe 不建独立策略组，继续交给海外通用规则。
+# 8. Autodesk：身份/授权/Licensing/Assistant 核心端点走 AI聚合；普通 Autodesk 业务走海外网站；共享第三方基础设施不强行归属 Autodesk。
+# 9. Grammarly：正常业务走海外网站；广告/遥测仍优先交给广告拦截。
+# 10. 海外公共基础设施独立归类为 global-infra，统一走“🤖 AI聚合”稳定海外出口；分类不等于归属任何单一业务。
+# 11. P2P 仅识别可识别的 Tracker/基础设施；国内目标 DIRECT，海外目标走“🌍 海外网站”，不新增 P2P 代理组；随机 Peer 继续由全局 CN/海外规则兜底。
+# 12. 国内/海外拆分时同步检查 Routing 与 DNS；无可靠依据不要按 .cn 或公司国籍机械拆分。
+# ================================================================
+
+# ---------- 系统安全层｜固定本地地址底座（不依赖远程 Provider） ----------
+# RFC1918 / CGNAT / Link-Local / Loopback / Multicast 默认 DIRECT，作为双目标故障安全底座。
+# CMFA 若启用 Mihomo 内置 Tailscale，会在目标层把 Tailnet 100.64/10 与指定远端站点网段提前改走 Tailscale；
+# 开启 CMFA“绕过私人局域网”时，RFC1918 流量在进入 Mihomo 前即由 Android 交还当前 LAN/旁路由处理。
+# 后面的 private/lancidr Provider 继续负责补充覆盖。
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+- IP-CIDR,255.255.255.255/32,DIRECT,no-resolve
+# IPv6 当前两个 Target 默认关闭；这些规则作为未来双栈/局域网安全底座预置。
+- IP-CIDR6,::1/128,DIRECT,no-resolve
+- IP-CIDR6,fc00::/7,DIRECT,no-resolve
+- IP-CIDR6,fe80::/10,DIRECT,no-resolve
+- IP-CIDR6,ff00::/8,DIRECT,no-resolve
+
+# ---------- 局域网域名 / 私有地址 Provider 补充 ----------
+- RULE-SET,private,DIRECT
+- RULE-SET,lan-private,DIRECT
+- RULE-SET,lancidr,DIRECT,no-resolve
+
+# ---------- 系统联网检测 / 时间同步｜由 Semantic Registry 自动派生 ----------
+# connectivity / time-sync 关键域名不再在此重复维护。
+- DOMAIN-SUFFIX,sgwbox.com,DIRECT
+
+# ---------- 私人 Rule Provider｜用户可随时维护 / 刷新 ----------
+# 优先级：拦截 > 直连 > 私人代理；私人代理的实际出口由“🧩 私人规则”代理组实时选择。
+- RULE-SET,personal-reject,REJECT
+- RULE-SET,personal-direct,DIRECT
+- RULE-SET,personal-proxy,🧩 私人规则
+
+# ---------- PikPak｜专项分流 ----------
+# 地区检测与跟踪优先拦截；WebDAV、下载 CDN 与 PCDN 协调链路直连；其余账号/API/控制面走海外云盘。
+- DOMAIN,access.mypikpak.com,REJECT
+- DOMAIN,access.mypikpak.net,REJECT
+- DOMAIN,access.pikpak.me,REJECT
+- DOMAIN,access.pikpakdrive.com,REJECT
+- GEOSITE,pikpak@ads,REJECT
+
+- DOMAIN,dav.mypikpak.com,DIRECT
+- DOMAIN,dav.mypikpak.net,DIRECT
+- DOMAIN,dl.pikpak.io,DIRECT
+- DOMAIN,dl.pikpak.site,DIRECT
+- DOMAIN-REGEX,^dl-[A-Za-z0-9-]+\.mypikpak\.com$,DIRECT
+- DOMAIN-REGEX,^dl-[A-Za-z0-9-]+\.mypikpak\.net$,DIRECT
+
+- DOMAIN,hub5u.mypikpak.com,DIRECT
+- DOMAIN,hub5p.mypikpak.com,DIRECT
+- DOMAIN,hub5pn.mypikpak.com,DIRECT
+- DOMAIN,hub5pnc.mypikpak.com,DIRECT
+- DOMAIN,hub5pr.mypikpak.com,DIRECT
+- DOMAIN,hub5emu.mypikpak.com,DIRECT
+- DOMAIN,hubciddata.mypikpak.com,DIRECT
+- DOMAIN,idx.shub.mypikpak.com,DIRECT
+- DOMAIN,hub.dcdn.mypikpak.com,DIRECT
+- DOMAIN,rp.shub.mypikpak.com,DIRECT
+- DOMAIN,dlandroid.rcv.sandai.net,DIRECT
+- DOMAIN,hub5idx.v6.shub.sandai.net,DIRECT
+- DOMAIN,hub5pn.wap.sandai.net,DIRECT
+- DOMAIN,hub5pnc.sandai.net,DIRECT
+- DOMAIN,hub5pr.v6.phub.sandai.net,DIRECT
+- DOMAIN,hubciddata.sandai.net,DIRECT
+
+- GEOSITE,pikpak,☁️ 海外云盘
+
+# ---------- 支付 / 登录 / 身份认证｜由 Semantic Registry 自动派生 ----------
+# 精确端点 + tenpay/wechatpay/alipay/alipayobjects 后缀统一由 Registry 派生，本区禁止重复。
+
+# ---------- 证书 / CA / TLS 基础服务｜由 Semantic Registry 自动派生 ----------
+# DigiCert / GlobalSign / Let's Encrypt / Google PKI / Sectigo 等已纳管；仅实测特殊项才允许进入本区。
+
+# ---------- 国产设备服务直连｜Provider 层 ----------
+# 品牌自有域名 / 系统服务优先 DIRECT；第三方 Google / OpenAI / Claude 等仍按后续独立规则处理。
+- RULE-SET,blackmatrix7-xiaomi,DIRECT
+- RULE-SET,blackmatrix7-huawei,DIRECT
+- RULE-SET,blackmatrix7-oppo,DIRECT
+- RULE-SET,blackmatrix7-vivo,DIRECT
+- GEOSITE,xiaomi-iot,DIRECT
+
+# ---------- 海外证券｜香港券商 Provider 优先 ----------
+# hk-broker 覆盖富途 / Moomoo、长桥、老虎证券、嘉信等跨境券商；默认策略组优先香港节点。
+# moomoobull.com 作为 Provider 未稳定覆盖的兼容补丁保留。
+- RULE-SET,hk-broker,📈 海外证券
+- DOMAIN-SUFFIX,moomoobull.com,📈 海外证券
+# ---------- 中国金融｜跨核心远程分类源 ----------
+- GEOSITE,category-bank-cn,DIRECT
+- GEOSITE,category-securities-cn,DIRECT
+- GEOSITE,taikang,DIRECT
+
+# ---------- 金融兼容补充｜由 common/semantic_registry.yaml 自动派生 ----------
+# 不再在 Routing / DNS / Fake-IP / Sniffer 四处手工重复维护。
+
+# ---------- 国内云服务 / CDN 直连｜仅保留关键词级兼容补丁 ----------
+
+# ---------- Adobe｜身份/地区与 AI 分开归类，但统一跟随 AI 聚合 ----------
+# adobe-identity 接管登录、账户、地区/个性化与身份链；adobe-ai 接管 Firefly / Sensei。
+# 两类规则均先于通用广告规则，避免关键登录/AI 端点被误拦；普通 Adobe 服务仍交给后续海外通用规则。
+- RULE-SET,adobe-identity,🤖 AI聚合
+- RULE-SET,adobe-ai,🤖 AI聚合
+
+# ---------- Autodesk Core｜身份 / Licensing / Assistant ----------
+# 仅接管 Autodesk 第一方身份、授权、许可与 Assistant/API 核心端点，保持稳定地区出口。
+# 普通 Autodesk 域名不建独立策略组，广告拦截之后再统一交给“🌍 海外网站”。
+- RULE-SET,autodesk-core,🤖 AI聚合
+
+# ---------- 海外公共基础设施｜独立语义，统一走 AI 聚合稳定出口 ----------
+# Sentry / Intercom / Cloudflare Challenge / Stripe JS / Datadog 等不归单一业务，仅复用“🤖 AI聚合”的稳定海外出口。
+# 私人 REJECT 仍位于本区之前，可按需覆盖任何公共设施域名。
+- RULE-SET,global-infra,🤖 AI聚合
+
+# ---------- 广告拦截 / 应用直连 / Clash 面板 ----------
+- GEOSITE,category-ads-all,🛑 广告拦截
+- RULE-SET,reject,🛑 广告拦截
+- DOMAIN,clash.razord.top,DIRECT
+- DOMAIN,yacd.haishan.me,DIRECT
+
+# ---------- Grammarly / Autodesk 普通业务｜广告拦截之后 ----------
+# Grammarly 广告/遥测先由 category-ads-all 拦截；剩余正常业务统一走海外网站。
+- DOMAIN-SUFFIX,grammarly.com,🌍 海外网站
+- DOMAIN-SUFFIX,grammarly.io,🌍 海外网站
+# Autodesk 大型业务集合交给社区维护的完整 GEOSITE；Core 已在上方优先接管。
+- GEOSITE,autodesk,🌍 海外网站
+
+# ---------- 网络测试｜默认 DIRECT，可在策略组中切换代理节点 ----------
+- GEOSITE,category-speedtest,📊 网络测试
+- GEOSITE,test-ipv6,📊 网络测试
+
+# ---------- OpenAI / ChatGPT ----------
+- DOMAIN-SUFFIX,openaimerge.com,🤖 OpenAI
+- DOMAIN,cdn.workos.com,🤖 OpenAI
+- DOMAIN,forwarder.workos.com,🤖 OpenAI
+- DOMAIN,images.workoscdn.com,🤖 OpenAI
+- DOMAIN,setup.workos.com,🤖 OpenAI
+- DOMAIN,workos.imgix.net,🤖 OpenAI
+- DOMAIN-SUFFIX,ct.sendgrid.net,🤖 OpenAI
+- DOMAIN,humb.apple.com,🤖 OpenAI
+- GEOSITE,openai,🤖 OpenAI
+
+# ---------- Claude ----------
+- DOMAIN-SUFFIX,anthropic.com,🤖 Claude
+- DOMAIN-SUFFIX,claude.ai,🤖 Claude
+
+# ---------- Grok / xAI｜统一归 AI 聚合 ----------
+- DOMAIN-SUFFIX,grok.com,🤖 AI聚合
+- DOMAIN-SUFFIX,x.ai,🤖 AI聚合
+
+# ---------- YouTube｜独立业务组，默认跟随 Google 出口 ----------
+# 使用 MetaCubeX geosite/youtube.mrs；YouTube 域名、API、图片与 googlevideo CDN 优先进入本组。
+# 不拆网页/CDN；纯 IP 或 Google 共享基础设施仍由后续 Google CIDR 处理，避免误迁 Google Account/API。
+- RULE-SET,youtube,📺 YouTube
+
+# ---------- Google / Gemini｜全量代理硬约束 ----------
+# 不使用 google@cn DIRECT；Google 全业务统一进入“📮 Google服务”，避免 Play / FCM / Gemini / 更新等出现出口分裂。
+- GEOSITE,google,📮 Google服务
+# gvt.com 作为 Google 兼容补丁保留。
+- DOMAIN-SUFFIX,gvt.com,📮 Google服务
+- RULE-SET,googlecidr,📮 Google服务,no-resolve
+
+# ---------- 海外云盘 ----------
+- DOMAIN-SUFFIX,dropbox.com,☁️ 海外云盘
+- DOMAIN-SUFFIX,dropboxusercontent.com,☁️ 海外云盘
+- DOMAIN-SUFFIX,mega.nz,☁️ 海外云盘
+
+# ---------- 开发服务 / GitHub / Docker / PyPI ----------
+- GEOSITE,github,🧑‍💻 开发服务
+- DOMAIN-SUFFIX,docker.com,🧑‍💻 开发服务
+- DOMAIN-SUFFIX,docker.io,🧑‍💻 开发服务
+- DOMAIN-SUFFIX,ghcr.io,🧑‍💻 开发服务
+- DOMAIN-SUFFIX,npmjs.org,🧑‍💻 开发服务
+- DOMAIN-SUFFIX,pypi.org,🧑‍💻 开发服务
+- DOMAIN-SUFFIX,pythonhosted.org,🧑‍💻 开发服务
+- DOMAIN-SUFFIX,jetbrains.com,🧑‍💻 开发服务
+
+# ---------- AI 平台 / AI 开发服务｜统一归 AI 聚合 ----------
+# 虽然面向开发者，但核心属性是 AI 模型/API 平台；不并入普通开发基础设施。
+- DOMAIN-SUFFIX,mistral.ai,🤖 AI聚合
+- DOMAIN-SUFFIX,cohere.com,🤖 AI聚合
+- DOMAIN-SUFFIX,huggingface.co,🤖 AI聚合
+- DOMAIN-SUFFIX,hf.co,🤖 AI聚合
+- DOMAIN-SUFFIX,openrouter.ai,🤖 AI聚合
+- DOMAIN-SUFFIX,together.ai,🤖 AI聚合
+- DOMAIN-SUFFIX,together.xyz,🤖 AI聚合
+- DOMAIN-SUFFIX,replicate.com,🤖 AI聚合
+- DOMAIN-SUFFIX,cursor.com,🤖 AI聚合
+
+# ---------- 海外 AI 总兜底｜OpenAI / Claude / Google 专项优先，其余 AI 统一聚合 ----------
+- RULE-SET,ai-global,🤖 AI聚合
+
+# ---------- Netflix ----------
+- GEOSITE,netflix,🎬 奈飞节点
+- RULE-SET,netflixcidr,🎬 奈飞节点,no-resolve
+
+# ---------- Disney+ ----------
+- GEOSITE,disney,📺 Disney+
+
+# ---------- 海外流媒体补充｜优先使用社区持续维护的 GEOSITE ----------
+- GEOSITE,abema,🎥 流媒体
+- GEOSITE,dazn,🎥 流媒体
+- GEOSITE,deezer,🎥 流媒体
+- GEOSITE,discoveryplus,🎥 流媒体
+- GEOSITE,hbo,🎥 流媒体
+- GEOSITE,kkbox,🎥 流媒体
+- GEOSITE,kktv,🎥 流媒体
+- GEOSITE,litv,🎥 流媒体
+- GEOSITE,mytvsuper,🎥 流媒体
+- GEOSITE,niconico,🎥 流媒体
+- GEOSITE,pbs,🎥 流媒体
+- GEOSITE,soundcloud,🎥 流媒体
+- GEOSITE,tidal,🎥 流媒体
+- GEOSITE,tver,🎥 流媒体
+- GEOSITE,twitch,🎥 流媒体
+- GEOSITE,viu,🎥 流媒体
+
+# ---------- B站 HMT / 巴哈姆特 ----------
+- GEOSITE,bahamut,📺 B站HMT&巴哈
+- DOMAIN-SUFFIX,bstarstatic.com,📺 B站HMT&巴哈
+- DOMAIN-SUFFIX,biliintl.com,📺 B站HMT&巴哈
+- DOMAIN-SUFFIX,bstarintl.com,📺 B站HMT&巴哈
+- DOMAIN-KEYWORD,bstar,📺 B站HMT&巴哈
+
+# ---------- Amazon｜国内业务直连，海外第一方生态统一出口 ----------
+# Amazon / AWS 明确标记的中国大陆子集先 DIRECT；其余 Amazon 第一方账号生态统一进入“🅰️ Amazon”。
+# Prime Video 属于 Amazon 账号生态；AWS / CloudFront / amazonaws.com 属于共享公共基础设施，
+# 不绑定 Amazon 账号策略组，统一复用“🤖 AI聚合”的稳定海外出口。
+- GEOSITE,amazon@cn,DIRECT
+- GEOSITE,aws@cn,DIRECT
+- GEOSITE,primevideo,🅰️ Amazon
+- DOMAIN-SUFFIX,primevideo.com,🅰️ Amazon
+- DOMAIN-SUFFIX,cloudfront.net,🤖 AI聚合
+- DOMAIN-SUFFIX,amazonaws.com,🤖 AI聚合
+- GEOSITE,aws,🤖 AI聚合
+- GEOSITE,amazon,🅰️ Amazon
+
+# ---------- 海外电商｜跨多国家/地区平台 ----------
+# 使用社区持续维护的 eBay / Shopee / Shopify MRS，并补充 AliExpress / Lazada / Temu / SHEIN / Etsy 官方根域。
+# TikTok Shop 不属于本组，统一交给“🎵 TikTok”管理；Amazon 也由独立“🅰️ Amazon”管理。
+- GEOSITE,ebay@cn,DIRECT
+- GEOSITE,shopee@cn,DIRECT
+- RULE-SET,ebay,🛍️ 海外电商
+- RULE-SET,shopee,🛍️ 海外电商
+- RULE-SET,shopify,🛍️ 海外电商
+- RULE-SET,overseas-ecommerce-overlay,🛍️ 海外电商
+
+# ---------- TikTok｜内容、账号、Shop / Seller 全业务统一出口 ----------
+- DOMAIN-SUFFIX,tiktokshop.com,🎵 TikTok
+- DOMAIN,seller.tiktok.com,🎵 TikTok
+- DOMAIN,seller-global.tiktok.com,🎵 TikTok
+- DOMAIN,seller-global-us.tiktok.com,🎵 TikTok
+- DOMAIN,seller-us-accounts.tiktok.com,🎵 TikTok
+- GEOSITE,tiktok,🎵 TikTok
+- DOMAIN-SUFFIX,byteoversea.com,🎵 TikTok
+- DOMAIN-SUFFIX,ibytedtos.com,🎵 TikTok
+
+# ---------- Spotify ----------
+- GEOSITE,spotify,🎵 Spotify
+
+# ---------- Telegram ----------
+- RULE-SET,telegramcidr,📲 Telegram,no-resolve
+- GEOSITE,telegram,📲 Telegram
+- DOMAIN-KEYWORD,telegram,📲 Telegram
+
+# ---------- 即时通讯总分类｜Telegram 精确规则优先，WhatsApp/Clubhouse 等在此兜底 ----------
+- GEOSITE,category-communication,💬 社交通讯
+
+# ---------- X / Discord / Reddit / Instagram / Facebook 等社交通讯 ----------
+- GEOSITE,twitter,💬 社交通讯
+- DOMAIN-SUFFIX,reddit.com,💬 社交通讯
+- RULE-SET,social-global,💬 社交通讯
+
+# ---------- 游戏平台｜业务意图优先于厂商归属；先于 Apple / Microsoft 通用规则 ----------
+- GEOSITE,steam@cn,🎮 游戏国内
+- RULE-SET,games-cn,🎮 游戏国内
+- RULE-SET,games,🎮 游戏海外
+
+# ---------- Apple / Microsoft｜专项明确业务优先，其次国内子集，最后厂商海外兜底 ----------
+# AppleProxy 是明确海外专项，必须先于泛化的 apple-cn / apple@cn；其余 Apple 中国业务进入“🍎 Apple国内”，剩余 Apple 走海外。
+- RULE-SET,apple-proxy,🍎 Apple海外
+- GEOSITE,apple-cn,🍎 Apple国内
+- GEOSITE,apple@cn,🍎 Apple国内
+- GEOSITE,apple,🍎 Apple海外
+# Copilot 是明确海外 AI 专项，必须先于 bing@cn / microsoft@cn；其余微软中国业务走“🪟 微软国内”，OneDrive 与厂商总集随后处理。
+- RULE-SET,copilot,🪟 微软海外
+- GEOSITE,bing@cn,🪟 微软国内
+- GEOSITE,microsoft@cn,🪟 微软国内
+- GEOSITE,onedrive,☁️ 海外云盘
+- GEOSITE,bing,🪟 微软海外
+- GEOSITE,microsoft,🪟 微软海外
+
+# ---------- P2P / Tracker｜只做业务识别，不新增代理组 ----------
+# 可识别 Tracker：目标 IP 属于中国大陆时 DIRECT；其余统一交给“🌍 海外网站”。
+# 随机 Peer 只有 IP 时无法可靠判定进程/协议，继续由后续 CN CIDR / 海外兜底决定出口。
+- AND,"((RULE-SET,public-tracker),(GEOIP,CN))",DIRECT
+- RULE-SET,public-tracker,🌍 海外网站
+
+# ---------- 社区通用直连 Provider｜专项规则之后 ----------
+# direct 为社区维护的大范围 DIRECT 集合；放在私人规则和专项服务之后，避免覆盖明确的海外/私人策略。
+- RULE-SET,direct,DIRECT
+
+# ---------- 网盘｜社区 Provider 优先 ----------
+- GEOSITE,category-netdisk-cn,DIRECT
+
+# ---------- 中国大陆视频站直连｜仅保留规则集中的海外标记例外 ----------
+# iq.com 在上游 iqiyi 规则中标记为 @!cn；这里明确强制 DIRECT，因此不能随 CN 去重删除。
+- DOMAIN-SUFFIX,iq.com,DIRECT
+- GEOSITE,category-httpdns-cn,DIRECT
+
+# ---------- 中国大陆总兜底 ----------
+# 保留社区 CN 补充 + MetaCubeX CN + CN CIDR 三层兜底，避免单一上游遗漏。
+- RULE-SET,cn-domain-community,DIRECT
+- GEOSITE,CN,DIRECT
+- RULE-SET,cncidr,DIRECT,no-resolve
+
+# ---------- 海外通用规则｜专项规则之后 ----------
+- RULE-SET,gfw,🌍 海外网站
+- RULE-SET,tld-not-cn,🌍 海外网站
+- RULE-SET,geolocation-not-cn,🌍 海外网站
+
+# ---------- 最终兜底｜必须保持最后一条 ----------
+- MATCH,🐟 漏网之鱼

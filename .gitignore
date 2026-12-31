@@ -1,0 +1,9 @@
+.env
+data/
+publish/
+inbox/
+private/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp

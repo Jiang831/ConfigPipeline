@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ConfigPipeline · 配置自动化流水线</title>
+  <link rel="stylesheet" href="/static/tabler.min.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="cp-body">
+  <header class="cp-topbar border-bottom">
+    <div class="container-xl d-flex flex-wrap align-items-center justify-content-between py-2 gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="cp-brand">ConfigPipeline</span>
+        <span id="core-pill" class="cp-pill" title="当前用于 mihomo -t 校验的增强核心版本">核心读取中...</span>
+        <button id="btn-top-sync-core" class="btn btn-sm btn-warning d-none" type="button">同步新版核心</button>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <a id="link-nq" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">NodeQuality 诊断</a>
+        <a id="link-router" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">主力旁路由</a>
+        <button id="btn-logout" class="btn btn-sm btn-outline-secondary" type="button">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xl py-3">
+    <!-- Sniffer 变更提醒条（仅在 skip-domain 变动时出现） -->
+    <div id="sniffer-alert" class="alert alert-warning d-none mb-3" role="alert">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <strong>旁路由 Sniffer 同步提醒：</strong>
+          <span id="sniffer-summary"></span>
+        </div>
+        <button id="btn-copy-sniffer" class="btn btn-sm btn-warning" type="button">复制旁路由同步命令</button>
+      </div>
+    </div>
+
+    <!-- 主区三张清爽卡片 -->
+    <div class="row g-3 mb-3">
+      <!-- 卡片 1：机场订阅源 -->
+      <div class="col-lg-5">
+        <div class="card cp-card h-100">
+          <div class="card-header d-flex align-items-center justify-content-between py-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="cp-card-title">1. 机场订阅源</span>
+              <span class="cp-tip" tabindex="0" data-tip="支持直接拖入 OpenClash 增强管理「导出配置」打包的 .zip 或多个 .yaml/.txt；系统会自动排除 gateway.yaml 等成品文件防止套娃。">ⓘ</span>
+            </div>
+            <div class="d-flex gap-1">
+              <button id="btn-scan-inbox" class="btn btn-sm btn-outline-secondary" type="button">扫描收件箱</button>
+              <button id="btn-clear-sources" class="btn btn-sm btn-outline-danger" type="button">清空</button>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column gap-2">
+            <label id="drop-zone" class="cp-dropzone" for="file-input">
+              <span>点击选择或拖拽 `.zip` / `.yaml` 订阅到此</span>
+              <input id="file-input" type="file" multiple accept=".zip,.yaml,.yml,.txt" hidden />
+            </label>
+            <div class="table-responsive flex-grow-1">
+              <table class="table table-sm table-vcenter cp-table mb-0">
+                <thead>
+                  <tr>
+                    <th style="width:32px;"><input id="chk-all-src" class="form-check-input" type="checkbox" checked /></th>
+                    <th>文件</th>
+                    <th style="width:130px;">机场前缀</th>
+                    <th style="width:64px;">节点</th>
+                    <th style="width:36px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="sources-tbody">
+                  <tr><td colspan="5" class="text-secondary text-center py-3">暂无订阅源，请先上传或扫描收件箱</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片 2：流水线选项与操作 -->
+      <div class="col-lg-3">
+        <div class="card cp-card h-100">
+          <div class="card-header d-flex align-items-center gap-2 py-2">
+            <span class="cp-card-title">2. 流水线与发布</span>
+            <span class="cp-tip" tabindex="0" data-tip="沿用单核双前端契约：整理节点、可选名称优化、编译 4+1 产物并用内置增强 Mihomo -t 与 NodeQuality 拓扑双门禁校验后原子发布。">ⓘ</span>
+          </div>
+          <div class="card-body d-flex flex-column justify-content-between gap-3">
+            <div class="d-flex flex-column gap-2">
+              <label class="form-check form-switch d-flex align-items-center justify-content-between px-0">
+                <span>追加机场前缀 <span class="cp-tip" tabindex="0" data-tip="为各机场节点统一加上机场前缀（如 机场A / 机场B），便于在策略组区分来源。">ⓘ</span></span>
+                <input id="opt-prefix" class="form-check-input m-0" type="checkbox" checked />
+              </label>
+              <label class="form-check form-switch d-flex align-items-center justify-content-between px-0">
+                <span>节点名深度优化 <span class="cp-tip" tabindex="0" data-tip="按地区/协议/序号标准化节点命名，并在发生重名冲突时安全中止。">ⓘ</span></span>
+                <input id="opt-rename" class="form-check-input m-0" type="checkbox" checked />
+              </label>
+              <hr class="my-1 border-secondary-subtle" />
+              <div class="small text-secondary mb-1">发布目标（4+1）</div>
+              <label class="form-check mb-1"><input class="form-check-input tgt-chk" type="checkbox" value="openclash_router" checked /> <span class="form-check-label">gateway.yaml + 拓扑</span></label>
+              <label class="form-check mb-1"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile" checked /> <span class="form-check-label">endpoint.yaml</span></label>
+              <label class="form-check mb-1"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile_tailscale" checked /> <span class="form-check-label">endpoint-tailscale.yaml</span></label>
+              <label class="form-check mb-0"><input class="form-check-input tgt-chk" type="checkbox" value="clash_meta_mobile_tailscale_plus" checked /> <span class="form-check-label">endpoint-tailscale-plus.yaml</span></label>
+            </div>
+            <div class="d-flex flex-column gap-2">
+              <button id="btn-preview" class="btn btn-primary w-100" type="button">试跑预览</button>
+              <button id="btn-publish" class="btn btn-success w-100" type="button">一键编译并发布</button>
+              <button id="btn-rollback" class="btn btn-warning w-100" type="button">回退上一版</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片 3：在线成品状态 -->
+      <div class="col-lg-4">
+        <div class="card cp-card h-100">
+          <div class="card-header d-flex align-items-center justify-content-between py-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="cp-card-title">3. 当前在线成品</span>
+              <span class="cp-tip" tabindex="0" data-tip="仅原子更新 4+1 指定目标；绝对不触碰 updates/ 更新通道及 NodeQuality 的质量文件。">ⓘ</span>
+            </div>
+            <button id="btn-show-qr" class="btn btn-sm btn-outline-secondary" type="button">手机扫码</button>
+          </div>
+          <div class="card-body">
+            <div id="published-list" class="d-flex flex-column gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 低频设置与引擎状态（默认折叠） -->
+    <details class="card cp-card mb-3">
+      <summary class="card-header cp-summary py-2 d-flex align-items-center justify-content-between">
+        <span>高级设置与引擎状态</span>
+        <span class="small text-secondary">核心热更新 · 私人规则 · 快照历史 · 密码</span>
+      </summary>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="small text-secondary mb-1">增强校验核心（支持从 NAS 免重建热更新）</div>
+            <div id="core-detail" class="cp-mono small mb-2">读取中...</div>
+            <div class="d-flex gap-2">
+              <button id="btn-sync-core" class="btn btn-sm btn-primary" type="button">检查并同步核心</button>
+              <button id="btn-rollback-core" class="btn btn-sm btn-outline-warning" type="button">回退核心</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="small text-secondary mb-1">私人规则契约（只读不覆盖已有规则）</div>
+            <div id="personal-rules-box" class="cp-mono small mb-2">读取中...</div>
+            <div id="phase2-box" class="small text-secondary"></div>
+          </div>
+          <div class="col-md-4">
+            <div class="small text-secondary mb-1">修改登录密码</div>
+            <div class="d-flex flex-column gap-1">
+              <input id="pwd-old" class="form-control form-control-sm cp-input" type="password" placeholder="当前密码" />
+              <input id="pwd-new" class="form-control form-control-sm cp-input" type="password" placeholder="新密码（至少 6 位）" />
+              <button id="btn-change-pwd" class="btn btn-sm btn-outline-secondary mt-1" type="button">更新密码</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 底部常驻紧凑日志窗口（不折叠） -->
+    <div class="card cp-card">
+      <div class="card-body p-2">
+        <div class="d-flex align-items-center justify-content-between mb-2 gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <button id="btn-copy-log" class="btn btn-sm btn-primary" type="button">复制日志</button>
+            <button id="btn-err-only" class="btn btn-sm btn-outline-secondary" type="button">仅看错误</button>
+            <button id="btn-clear-log" class="btn btn-sm btn-outline-secondary" type="button">清空显示</button>
+          </div>
+          <span id="run-status" class="small text-secondary">就绪</span>
+        </div>
+        <pre id="log-console" class="cp-log mb-0"></pre>
+      </div>
+    </div>
+  </main>
+
+  <!-- 二维码弹窗 -->
+  <div id="qr-modal" class="cp-modal d-none">
+    <div class="cp-modal-dialog card cp-card">
+      <div class="card-header d-flex align-items-center justify-content-between py-2">
+        <span>手机端订阅二维码（endpoint.yaml）</span>
+        <button id="btn-close-qr" class="btn btn-sm btn-outline-secondary" type="button">关闭</button>
+      </div>
+      <div class="card-body text-center">
+        <div id="qr-svg-wrap" class="bg-white p-2 rounded d-inline-block mb-2"></div>
+        <div id="qr-url-text" class="cp-mono small text-secondary text-break"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

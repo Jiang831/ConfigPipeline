@@ -1,0 +1,306 @@
+# Common Mihomo Parameters｜仅放 OpenClash / CMFA 真正共享的核心参数
+# 分层原则：
+# 1) Provider / GEOSITE 管大集合业务；
+# 2) Semantic Registry 管跨 Routing/DNS/Fake-IP/Sniffer 的关键语义；
+# 3) 本文件 sniffer.skip-domain 只保留未纳管的运行时兼容 Overlay。
+# 说明：Mihomo 官方 sniffer.skip-domain 当前使用“域名通配符”语义，不能直接把 RULE-SET/GEOSITE 当作权威输入；
+# 因此既有金融客户端的广域 skip-domain 暂作为独立兼容 Overlay 保留，不再复制到 Routing/DNS/Fake-IP。
+mixed-port: 7890
+mode: rule
+log-level: info
+secret: ''
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: 'off'
+profile:
+  store-selected: true
+  store-fake-ip: true
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  force-dns-mapping: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
+  skip-src-address: []
+  skip-domain:
+  - +.push.apple.com
+  - mtalk.google.com
+  - alt1-mtalk.google.com
+  - alt2-mtalk.google.com
+  - localhost.ptlogin2.qq.com
+  - localhost.weixin.qq.com
+  - +.stun.playstation.net
+  - +.srv.nintendo.net
+  - +.xboxlive.com
+  - +.battle.net
+  - +.battlenet.com.cn
+  - +.wargaming.net
+  - +.zconnect.cn
+  - cmcc-yz.zconnect.cn
+  - +.touker.com
+  - +.cnhbstock.com
+  - +.gtht.com
+  - +.gtja.com
+  - +.gtja.com.cn
+  - +.htsec.com
+  - +.htsec.com.cn
+  - +.cs.ecitic.com
+  - +.ecitic.com
+  - +.newone.com.cn
+  - +.csc108.com
+  - +.csc.com.cn
+  - +.htsc.com.cn
+  - +.cmschina.com
+  - +.cmschina.com.cn
+  - +.gf.com.cn
+  - +.chinastock.com.cn
+  - +.cicc.com
+  - +.ciccwm.com
+  - +.swhysc.com
+  - +.xyzq.com.cn
+  - +.essence.com.cn
+  - +.glms.com.cn
+  - +.glsc.com.cn
+  - +.mszq.com
+  - +.gjzq.com.cn
+  - +.guosen.com.cn
+  - +.gyzq.com.cn
+  - +.ghzq.com.cn
+  - +.gkzq.com.cn
+  - +.grzq.com
+  - +.gszq.com
+  - +.ctsec.com
+  - +.s10000.com
+  - +.cgws.com
+  - +.cgws.com.cn
+  - +.cjsc.com.cn
+  - +.cctgsc.com.cn
+  - +.tebon.com.cn
+  - +.nesc.cn
+  - +.dfzq.com.cn
+  - +.18.cn
+  - +.eastmoney.com
+  - +.eastmoney.com.cn
+  - +.dfcfw.com
+  - +.dgzq.com.cn
+  - +.longone.com.cn
+  - +.dwzq.com.cn
+  - +.dxzq.net.cn
+  - +.dxzq.net
+  - +.firstcapital.com.cn
+  - +.fcsc.com
+  - +.hazq.com
+  - +.hczq.com
+  - +.hfzq.com.cn
+  - +.huajinsc.cn
+  - +.chinalions.com
+  - +.hx168.com.cn
+  - +.cfsc.com.cn
+  - +.jzsec.com
+  - +.jhzq.com.cn
+  - +.jyzq.cn
+  - +.kysec.cn
+  - +.lczq.com
+  - +.njzq.com.cn
+  - +.stock.pingan.com
+  - +.pa18.com
+  - +.pingan.com
+  - +.shzq.com
+  - +.shgsec.com
+  - +.sczq.com.cn
+  - +.csco.com.cn
+  - +.tpyzq.com
+  - +.tfzq.com
+  - +.wanhesec.com.cn
+  - +.wlzq.com.cn
+  - +.wkzq.com.cn
+  - +.west95582.com
+  - +.swsc.com.cn
+  - +.cindasc.com
+  - +.ydsc.com.cn
+  - +.ykzq.com
+  - +.stocke.com.cn
+  - +.avicsec.com
+  - +.zts.com.cn
+  - +.bocichina.com
+  - +.bocichina.com.cn
+  - +.ccnew.com
+  - +.cnpsec.com.cn
+  - +.ajzq.com
+  - +.hnzq.com.cn
+  - +.bjzq.com.cn
+  - +.ubssecurities.com.cn
+  - +.nomuraoi-sec.com
+  - +.dbssecurities.com.cn
+  - +.citisecurities.com.cn
+  - +.jpmorganchina.com
+  - +.daiwacm.cn
+  - +.morganstanley.com.cn
+  - +.goldmansachs.com.cn
+  - +.icbc.com.cn
+  - +.abchina.com
+  - +.abchina.com.cn
+  - +.boc.cn
+  - +.bankofchina.com
+  - +.ccb.com
+  - +.ccb.com.cn
+  - +.bankcomm.com
+  - +.bankcomm.com.cn
+  - +.psbc.com
+  - +.psbc.com.cn
+  - +.cmbchina.com
+  - +.cmbchina.com.cn
+  - +.cmbimg.com
+  - +.spdb.com.cn
+  - +.cib.com.cn
+  - +.cebbank.com
+  - +.hxb.com.cn
+  - +.cmbc.com.cn
+  - +.cgbchina.com.cn
+  - +.citicbank.com
+  - +.bank.ecitic.com
+  - +.bank.pingan.com
+  - +.czbank.com
+  - +.czbank.com.cn
+  - +.cbhb.com.cn
+  - +.hkbea.com.cn
+  - +.hsbc.com.cn
+  - +.sc.com.cn
+  - +.citibank.com.cn
+  - +.bankofbeijing.com.cn
+  - +.bankofshanghai.com
+  - +.jsbchina.cn
+  - +.njcb.com.cn
+  - +.nbcb.com.cn
+  - +.hsbank.com.cn
+  - +.cqcbank.com
+  - +.bocd.com.cn
+  - +.gzcb.com.cn
+  - +.srcb.com
+  - +.bjrcb.com
+  - +.szrcb.com
+  - +.4001961200.com
+  - +.webank.com
+  - +.mybank.cn
+  - +.unionpay.com
+  - +.chinaums.com
+  - +.nucc.com
+  - +.10jqka.com.cn
+  - +.hexin.cn
+  - +.1234567.com.cn
+  - +.gw.com.cn
+  - +.wind.com.cn
+  - +.windmoney.com.cn
+  - +.xueqiu.com.cn
+  - +.tdx.com.cn
+  - +.compass.cn
+  - +.jrj.com.cn
+  - +.cs.com.cn
+  - +.sina.com.cn
+  - +.sinajs.cn
+  - +.cninfo.com.cn
+  - +.sse.com.cn
+  - +.sseinfo.com
+  - +.szse.cn
+  - +.bse.cn
+  - +.csindex.com.cn
+  - +.chinamoney.com.cn
+  - +.chinabond.com.cn
+  - +.cffex.com.cn
+  - +.shfe.com.cn
+  - +.dce.com.cn
+  - +.czce.com.cn
+  - +.ine.cn
+  - +.futu.link
+  - +.futu.com
+  - +.futu.cn
+  - +.futunn.com
+  - +.futu0.com
+  - +.futu1.com
+  - +.futu2.com
+  - +.futu3.com
+  - +.futu4.com
+  - +.futu5.com
+  - +.futu6.com
+  - +.futu7.com
+  - +.futu8.com
+  - +.futu9.com
+  - +.futuau.com
+  - +.futuesop.com
+  - +.futufin.com
+  - +.futuhk.com
+  - +.futuhk2.com
+  - +.futuhkapp.com
+  - +.futuhn.com
+  - +.futuholdings.com
+  - +.futuinc.com
+  - +.futuniuniu.com
+  - +.futubull.cn
+  - +.futuchain.com
+  - +.futustatic.com
+  - +.fututrade.com
+  - +.fututrustee.com
+  - +.moomoo.com
+  - +.moomoobull.com
+  - +.moomooequity.com
+  - +.moomootrustee.com
+  - +.9oju31.launches.appsflyersdk.com
+  - +.sgqt0j.launches.appsflyersdk.com
+  - +.shortconn.im.qcloud.com
+  skip-dst-address:
+  - 169.254.169.254/32
+dns:
+  enable: true
+  prefer-h3: false
+  use-hosts: true
+  use-system-hosts: true
+  cache-algorithm: arc
+  respect-rules: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter: []
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query#disable-ipv6=true
+  - https://doh.pub/dns-query#disable-ipv6=true
+  direct-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: true
+  fallback:
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
+  fallback-lazy-query: true
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+    - 240.0.0.0/4
+    - 0.0.0.0/32
+    - 127.0.0.1/32
+    - 100.64.0.0/10
+geodata-mode: true
+geo-update-interval: 24
+geodata-loader: memconservative
+geox-url:
+  geoip: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.dat
+  geosite: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
+  mmdb: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country-lite.mmdb

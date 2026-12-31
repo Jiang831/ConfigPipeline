@@ -1,0 +1,22 @@
+# 能力矩阵维护说明：min_version 记录功能首次可用版本，是技术事实，不是用户选择项。
+# 普通用户无需修改；后续动作升级时由维护者根据 Mihomo 官方 Release / Docs 更新能力和模板。
+schema_version: 1
+features:
+  hysteria2_realm:
+    enabled: true
+    min_version: 1.19.25
+  default_selected:
+    enabled: true
+    min_version: 1.19.28
+  fake_ip_rule:
+    enabled: true
+    min_version: 1.19.19
+    note: 核心能力已启用；实际是否使用 rule 模式由各目标 target.yaml 的 fake_ip_policy 决定。OpenClash 保持 blacklist，Clash Meta for Android 使用 rule。
+  tailscale_outbound:
+    enabled: true
+    min_version: 1.19.25
+    note: Mihomo 原生 Tailscale 出站；本动作仅在 Clash Meta for Android 目标中注入，用于 Tailnet 100.x 与指定远端站点网段。
+  rule_provider_path_in_bundle:
+    enabled: true
+    min_version: 1.19.27
+    note: 本地 Provider 不存在时允许从 HomeDir/BundleMRS.7z 提取 MRS；Bundle 不存在时继续走远程 Provider 下载。

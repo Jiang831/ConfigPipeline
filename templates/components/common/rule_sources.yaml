@@ -1,0 +1,451 @@
+# Mihomo Rule Provider 来源｜Semantic Ownership 架构
+# 公共 Provider 为权威数据源；System Overlay 只保留策略覆盖和明确兼容补丁。
+schema_version: 3
+provider_defaults:
+  proxy: 🛡️ 稳定优先
+  interval: 86400
+clash_providers:
+  reject:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt
+    file_name: reject.txt
+    audit_category: legacy-domain
+    audit_remote: true
+  private:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
+    file_name: private.mrs
+    path-in-bundle: geo/geosite/private.mrs
+    source_geosite: private
+    audit_category: base-domain
+    audit_remote: true
+  lan-private:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/private.mrs
+    file_name: lan-private.mrs
+    audit_category: base-domain-supplement
+    audit_remote: true
+  fakeip-filter:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs
+    file_name: fakeip-filter.mrs
+    audit_category: fakeip-compat
+  direct:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt
+    file_name: direct.txt
+    audit_category: legacy-domain
+    audit_remote: true
+  lancidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
+    file_name: private-ip.mrs
+    path-in-bundle: geo/geoip/private.mrs
+    audit_category: base-ip
+  cncidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
+    file_name: cn-ip.mrs
+    path-in-bundle: geo/geoip/cn.mrs
+    audit_category: cn-ip
+  telegramcidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
+    file_name: telegram-ip.mrs
+    path-in-bundle: geo/geoip/telegram.mrs
+    audit_category: service-ip
+  youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+    file_name: youtube.mrs
+    path-in-bundle: geo/geosite/youtube.mrs
+    source_geosite: youtube
+    audit_category: service-domain
+    audit_remote: true
+  googlecidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs
+    file_name: google-ip.mrs
+    path-in-bundle: geo/geoip/google.mrs
+    audit_category: service-ip
+  netflixcidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs
+    file_name: netflix-ip.mrs
+    path-in-bundle: geo/geoip/netflix.mrs
+    audit_category: service-ip
+  adobe-identity:
+    type: inline
+    behavior: classical
+    format: yaml
+    audit_category: service-inline
+    payload:
+    - DOMAIN,cc-api-data.adobe.io
+    - DOMAIN,account.adobe.com
+    - DOMAIN,accounts.adobe.com
+    - DOMAIN,service.account.adobe.com
+    - DOMAIN,api.account.adobe.com
+    - DOMAIN,ids-proxy.account.adobe.com
+    - DOMAIN,geo.adobe.com
+    - DOMAIN,geo2.adobe.com
+    - DOMAIN,p13n.adobe.io
+    - DOMAIN,p13n-mr.adobe.io
+    - DOMAIN,cai.adobe.io
+    - DOMAIN,cai-identity.adobe.io
+    - DOMAIN,federation-gateway.adobe.io
+    - DOMAIN,delegated.identity.adobe.com
+    - DOMAIN,adobeid-na1.services.adobe.com
+    - DOMAIN,auth.services.adobe.com
+    - DOMAIN-SUFFIX,adobelogin.com
+    - DOMAIN-SUFFIX,adobe-identity.com
+  adobe-ai:
+    type: inline
+    behavior: classical
+    format: yaml
+    audit_category: service-inline
+    payload:
+    - DOMAIN-KEYWORD,firefly
+    - DOMAIN-SUFFIX,adobesensei.io
+    - DOMAIN-SUFFIX,ff.adobe.io
+    - DOMAIN,sensei.adobe.io
+    - DOMAIN,senseimds.adobe.io
+    - DOMAIN,senseicore.adobe.io
+    - DOMAIN,sensei-va6.adobe.io
+    - DOMAIN,senseicore-ue1.adobe.io
+    - DOMAIN,sensei-ue1.adobe.io
+    - DOMAIN,clio-assets.adobe.com
+    - DOMAIN,mds-cdn.infra.adobesensei.io
+    - DOMAIN,gensoundfx.ff.adobe.io
+    - DOMAIN,video-v1.ff.adobe.io
+    - DOMAIN,pre-signed-firefly-prod.s3-accelerate.amazonaws.com
+    - DOMAIN,pre-signed-firefly-prod.s3.amazonaws.com
+    - DOMAIN,aep-cs-blobstore-prod-va6-data.s3.amazonaws.com
+  autodesk-core:
+    type: inline
+    behavior: classical
+    format: yaml
+    audit_category: service-inline
+    payload:
+    # Autodesk 官方身份 / Licensing / Assistant 核心端点。
+    # 只锁定关键第一方服务；LaunchDarkly / hCaptcha / AzureAD / Okta 等共享设施不强行归 Autodesk。
+    - DOMAIN,signin.autodesk.com
+    - DOMAIN,accounts.autodesk.com
+    - DOMAIN,cdn.accounts.autodesk.com
+    - DOMAIN,auth.autodesk.com
+    - DOMAIN,native.auth.autodesk.com
+    - DOMAIN,profile.autodesk.com
+    - DOMAIN,api.userprofile.autodesk.com
+    - DOMAIN,authn.autodesk.com
+    - DOMAIN,access.clic.autodesk.com
+    - DOMAIN,clm.clic.autodesk.com
+    - DOMAIN,cur.autodesk.com
+    - DOMAIN,registeronce.autodesk.com
+    - DOMAIN,developer.api.autodesk.com
+    - DOMAIN,api.aps.usa.autodesk.com
+    - DOMAIN,ipm-aem.autodesk.com
+    - DOMAIN,vlh.autodesk.com
+    - DOMAIN-SUFFIX,autodeskidentity.com
+  global-infra:
+    type: inline
+    behavior: classical
+    format: yaml
+    audit_category: service-inline
+    payload:
+    - DOMAIN,challenges.cloudflare.com
+    - DOMAIN,js.stripe.com
+    - DOMAIN-SUFFIX,nel.cloudflare.com
+    - DOMAIN-SUFFIX,intercom.io
+    - DOMAIN-SUFFIX,intercomcdn.com
+    - DOMAIN-SUFFIX,sentry.io
+    - DOMAIN-SUFFIX,datadoghq.com
+    - DOMAIN-SUFFIX,datadoghq-browser-agent.com
+  ebay:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ebay.mrs
+    file_name: ebay.mrs
+    path-in-bundle: geo/geosite/ebay.mrs
+    source_geosite: ebay
+    audit_category: ecommerce-domain
+    audit_remote: true
+  shopee:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/shopee.mrs
+    file_name: shopee.mrs
+    path-in-bundle: geo/geosite/shopee.mrs
+    source_geosite: shopee
+    audit_category: ecommerce-domain
+    audit_remote: true
+  shopify:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/shopify.mrs
+    file_name: shopify.mrs
+    path-in-bundle: geo/geosite/shopify.mrs
+    source_geosite: shopify
+    audit_category: ecommerce-domain
+    audit_remote: true
+  overseas-ecommerce-overlay:
+    type: inline
+    behavior: classical
+    format: yaml
+    audit_category: ecommerce-inline
+    payload:
+    - DOMAIN-SUFFIX,aliexpress.com
+    - DOMAIN-SUFFIX,aliexpress.us
+    - DOMAIN-SUFFIX,aliexpress.ru
+    - DOMAIN-SUFFIX,lazada.com
+    - DOMAIN-SUFFIX,lazada.sg
+    - DOMAIN-SUFFIX,lazada.co.id
+    - DOMAIN-SUFFIX,lazada.co.th
+    - DOMAIN-SUFFIX,lazada.com.my
+    - DOMAIN-SUFFIX,lazada.com.ph
+    - DOMAIN-SUFFIX,lazada.vn
+    - DOMAIN-SUFFIX,lel.asia
+    - DOMAIN-SUFFIX,temu.com
+    - DOMAIN-SUFFIX,shein.com
+    - DOMAIN-SUFFIX,shein.co.uk
+    - DOMAIN-SUFFIX,etsy.com
+    - DOMAIN-SUFFIX,etsystatic.com
+  gfw:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt
+    file_name: gfw.txt
+    audit_category: legacy-domain
+    audit_remote: true
+  tld-not-cn:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/tld-not-cn.txt
+    file_name: tld-not-cn.txt
+    audit_category: legacy-domain
+    audit_remote: true
+  cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+    file_name: cn-domain.mrs
+    path-in-bundle: geo/geosite/cn.mrs
+    source_geosite: cn
+    audit_category: cn-domain
+    audit_remote: true
+  cn-domain-community:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/cn.mrs
+    file_name: cn-domain-community.mrs
+    audit_category: cn-domain-supplement
+    audit_remote: true
+  geolocation-not-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
+    file_name: geolocation-not-cn.mrs
+    path-in-bundle: geo/geosite/geolocation-!cn.mrs
+    source_geosite: geolocation-!cn
+    audit_category: global-domain
+    audit_remote: true
+  netdisk-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-netdisk-cn.mrs
+    file_name: netdisk-cn.mrs
+    path-in-bundle: geo/geosite/category-netdisk-cn.mrs
+    source_geosite: category-netdisk-cn
+    audit_category: service-domain
+    audit_remote: true
+  pikpak:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/pikpak.mrs
+    file_name: pikpak.mrs
+    path-in-bundle: geo/geosite/pikpak.mrs
+    source_geosite: pikpak
+    audit_category: service-domain
+    audit_remote: true
+  pikpak-ads:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/pikpak@ads.mrs
+    file_name: pikpak-ads.mrs
+    path-in-bundle: geo/geosite/pikpak@ads.mrs
+    source_geosite: pikpak@ads
+    audit_category: optional-adblock
+    audit_remote: true
+  httpdns-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.mrs
+    file_name: httpdns-cn.mrs
+    path-in-bundle: geo/geosite/category-httpdns-cn.mrs
+    source_geosite: category-httpdns-cn
+    audit_category: service-domain
+    audit_remote: true
+  public-tracker:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-public-tracker.mrs
+    file_name: public-tracker.mrs
+    path-in-bundle: geo/geosite/category-public-tracker.mrs
+    source_geosite: category-public-tracker
+    audit_category: p2p-domain
+    audit_remote: true
+  games-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games-cn.mrs
+    file_name: games-cn.mrs
+    audit_category: game-domain
+    audit_remote: true
+  games:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games.mrs
+    file_name: games.mrs
+    audit_category: game-domain
+    audit_remote: true
+  ai-global:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
+    file_name: ai-global.mrs
+    path-in-bundle: geo/geosite/category-ai-!cn.mrs
+    source_geosite: category-ai-!cn
+    audit_category: global-domain
+    audit_remote: true
+  social-global:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs
+    file_name: social-global.mrs
+    path-in-bundle: geo/geosite/category-social-media-!cn.mrs
+    source_geosite: category-social-media-!cn
+    audit_category: global-domain
+    audit_remote: true
+  xiaomi-iot:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/xiaomi-iot.mrs
+    file_name: xiaomi-iot.mrs
+    path-in-bundle: geo/geosite/xiaomi-iot.mrs
+    source_geosite: xiaomi-iot
+    audit_category: service-domain
+    audit_remote: true
+  blackmatrix7-xiaomi:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/XiaoMi/XiaoMi.yaml
+    file_name: blackmatrix7-xiaomi.yaml
+    audit_category: service-classical
+    audit_remote: true
+  blackmatrix7-huawei:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Huawei/Huawei.yaml
+    file_name: blackmatrix7-huawei.yaml
+    audit_category: service-classical
+    audit_remote: true
+  blackmatrix7-oppo:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OPPO/OPPO.yaml
+    file_name: blackmatrix7-oppo.yaml
+    audit_category: service-classical
+    audit_remote: true
+  blackmatrix7-vivo:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Vivo/Vivo.yaml
+    file_name: blackmatrix7-vivo.yaml
+    audit_category: service-classical
+    audit_remote: true
+  apple-proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleProxy/AppleProxy.yaml
+    file_name: apple-proxy.yaml
+    audit_category: service-classical
+    audit_remote: true
+  copilot:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.yaml
+    file_name: copilot.yaml
+    audit_category: service-classical
+    audit_remote: true
+  financial-bank-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-bank-cn.mrs
+    file_name: financial-bank-cn.mrs
+    path-in-bundle: geo/geosite/category-bank-cn.mrs
+    source_geosite: category-bank-cn
+    audit_category: financial-domain
+    audit_remote: true
+  financial-securities-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-securities-cn.mrs
+    file_name: financial-securities-cn.mrs
+    path-in-bundle: geo/geosite/category-securities-cn.mrs
+    source_geosite: category-securities-cn
+    audit_category: financial-domain
+    audit_remote: true
+  hk-broker:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/Arthur-vx/broker-rules/main/rule/Clash/Broker/Broker.yaml
+    file_name: hk-broker.yaml
+    audit_category: financial-overseas
+    audit_remote: true

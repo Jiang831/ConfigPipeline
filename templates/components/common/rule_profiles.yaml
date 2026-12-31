@@ -1,0 +1,62 @@
+schema_version: 1
+active_profile: none
+profiles:
+  none:
+    display_name: 不启用（保持当前配置）
+    enabled: false
+  awa_only_ads:
+    display_name: AWAvenue · 纯广告
+    enabled: true
+    providers:
+      awavenue-ads:
+        type: http
+        behavior: domain
+        format: mrs
+        url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Only.Ads.mrs
+        file_name: AWAvenue-Ads-Rule-Clash-Only.Ads.mrs
+        audit_category: optional-adblock
+    rules:
+      - rule: RULE-SET,awavenue-ads,🛑 广告拦截
+        insert_before_policy: 🛑 广告拦截
+  awa_ads_privacy:
+    display_name: AWAvenue · 广告 + 隐私
+    enabled: true
+    providers:
+      awavenue-ads:
+        type: http
+        behavior: domain
+        format: mrs
+        url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-No.Unwelcome.mrs
+        file_name: AWAvenue-Ads-Rule-Clash-No.Unwelcome.mrs
+        audit_category: optional-adblock
+    rules:
+      - rule: RULE-SET,awavenue-ads,🛑 广告拦截
+        insert_before_policy: 🛑 广告拦截
+  awa_ads_unwelcome:
+    display_name: AWAvenue · 广告 + 不受欢迎
+    enabled: true
+    providers:
+      awavenue-ads:
+        type: http
+        behavior: domain
+        format: mrs
+        url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-No.Privacy.mrs
+        file_name: AWAvenue-Ads-Rule-Clash-No.Privacy.mrs
+        audit_category: optional-adblock
+    rules:
+      - rule: RULE-SET,awavenue-ads,🛑 广告拦截
+        insert_before_policy: 🛑 广告拦截
+  awa_full:
+    display_name: AWAvenue · 完整防护
+    enabled: true
+    providers:
+      awavenue-ads:
+        type: http
+        behavior: domain
+        format: mrs
+        url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs
+        file_name: AWAvenue-Ads-Rule-Clash.mrs
+        audit_category: optional-adblock
+    rules:
+      - rule: RULE-SET,awavenue-ads,🛑 广告拦截
+        insert_before_policy: 🛑 广告拦截

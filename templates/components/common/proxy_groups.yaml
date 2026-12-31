@@ -1,0 +1,607 @@
+# 公共策略组蓝图。x-* 字段仅供编译器使用，不会写入最终配置。
+# 业务策略按声明顺序优先使用地区节点；缺失地区会自动跳过并落到下一可用候选。
+schema_version: 1
+health_check:
+  # Mihomo url-test / fallback 统一健康检查；编译器自动写入最终 proxy-groups。
+  url: https://www.gstatic.com/generate_204
+  interval_seconds: 300
+  tolerance_ms: 50
+  lazy: true
+  timeout_ms: 5000
+  max_failed_times: 2
+  expected_status: 204
+groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - 🛡️ 稳定优先
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🇰🇷 韩国节点
+  - 🇬🇧 英国节点
+  - 🌏 亚洲地区
+  - 🌎 美洲地区
+  - 🇪🇺 欧洲地区
+  - 🕌 中东地区
+  - 🌍 非洲地区
+  - 🦘 大洋洲地区
+  - 🚀 手动切换
+  - DIRECT
+  x-role: root
+  x-default: 🛡️ 稳定优先
+- name: 🛡️ 稳定优先
+  type: fallback
+  proxies:
+  - 🇭🇰 香港自动
+  - 🇯🇵 日本自动
+  - 🇸🇬 新加坡自动
+  - 🇺🇸 美国自动
+  - 🇹🇼 台湾自动
+  - 🇰🇷 韩国自动
+  - 🇬🇧 英国自动
+  x-role: stable
+  x-default: 🇭🇰 香港自动
+- name: ♻️ 自动选择
+  type: select
+  proxies:
+  - 🇭🇰 香港自动
+  - 🇯🇵 日本自动
+  - 🇸🇬 新加坡自动
+  - 🇺🇸 美国自动
+  - 🇹🇼 台湾自动
+  - 🇰🇷 韩国自动
+  - 🇬🇧 英国自动
+  x-role: auto
+  x-default: 🇭🇰 香港自动
+- name: 🚀 手动切换
+  type: select
+  proxies:
+  - __ALL_PROXIES_PLACEHOLDER__
+  x-role: manual
+  x-default: __ALL_PROXIES_PLACEHOLDER__
+- name: 🇭🇰 香港自动
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - __HK_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: __HK_PROXIES_PLACEHOLDER__
+- name: 🇭🇰 香港节点
+  type: select
+  proxies:
+  - 🇭🇰 香港自动
+  - __HK_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: 🇭🇰 香港自动
+- name: 🇯🇵 日本自动
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - __JP_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: __JP_PROXIES_PLACEHOLDER__
+- name: 🇯🇵 日本节点
+  type: select
+  proxies:
+  - 🇯🇵 日本自动
+  - __JP_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: 🇯🇵 日本自动
+- name: 🇸🇬 新加坡自动
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - __SG_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: __SG_PROXIES_PLACEHOLDER__
+- name: 🇸🇬 新加坡节点
+  type: select
+  proxies:
+  - 🇸🇬 新加坡自动
+  - __SG_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: 🇸🇬 新加坡自动
+- name: 🇺🇸 美国自动
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - __US_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: __US_PROXIES_PLACEHOLDER__
+- name: 🇺🇸 美国节点
+  type: select
+  proxies:
+  - 🇺🇸 美国自动
+  - __US_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: 🇺🇸 美国自动
+- name: 🇹🇼 台湾自动
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - __TW_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: __TW_PROXIES_PLACEHOLDER__
+- name: 🇹🇼 台湾节点
+  type: select
+  proxies:
+  - 🇹🇼 台湾自动
+  - __TW_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: 🇹🇼 台湾自动
+- name: 🇰🇷 韩国自动
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - __KR_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: __KR_PROXIES_PLACEHOLDER__
+- name: 🇰🇷 韩国节点
+  type: select
+  proxies:
+  - 🇰🇷 韩国自动
+  - __KR_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: 🇰🇷 韩国自动
+- name: 🇬🇧 英国自动
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  proxies:
+  - __UK_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: __UK_PROXIES_PLACEHOLDER__
+- name: 🇬🇧 英国节点
+  type: select
+  proxies:
+  - 🇬🇧 英国自动
+  - __UK_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: 🇬🇧 英国自动
+- name: 🌏 亚洲地区
+  type: select
+  proxies:
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇹🇼 台湾节点
+  - 🇰🇷 韩国节点
+  x-role: region-placeholder
+  x-default: 🇭🇰 香港节点
+- name: 🌎 美洲地区
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - __AMERICA_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: 🇺🇸 美国节点
+- name: 🇪🇺 欧洲地区
+  type: select
+  proxies:
+  - 🇬🇧 英国节点
+  - __EUROPE_PROXIES_PLACEHOLDER__
+  x-role: region-placeholder
+  x-default: 🇬🇧 英国节点
+- name: 🕌 中东地区
+  type: select
+  proxies:
+  - __MIDEAST_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: __MIDEAST_PROXIES_PLACEHOLDER__
+- name: 🌍 非洲地区
+  type: select
+  proxies:
+  - __AFRICA_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: __AFRICA_PROXIES_PLACEHOLDER__
+- name: 🦘 大洋洲地区
+  type: select
+  proxies:
+  - __OCEANIA_PROXIES_PLACEHOLDER__
+  - 🚀 手动切换
+  x-role: region-placeholder
+  x-default: __OCEANIA_PROXIES_PLACEHOLDER__
+- name: 🛑 广告拦截
+  type: select
+  proxies:
+  - REJECT
+  - REJECT-DROP
+  - DIRECT
+  x-role: service
+  x-default: REJECT
+- name: 🤖 OpenAI
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 🤖 Claude
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 🤖 AI聚合
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+
+- name: 📊 网络测试
+  type: select
+  proxies:
+  - DIRECT
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: DIRECT
+- name: 📮 Google服务
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 📺 YouTube
+  type: select
+  proxies:
+  - 📮 Google服务
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 📮 Google服务
+- name: 🅰️ Amazon
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  - DIRECT
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 🛍️ 海外电商
+  type: select
+  proxies:
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇹🇼 台湾节点
+  - 🇬🇧 英国节点
+  - 🚀 节点选择
+  - DIRECT
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇸🇬 新加坡节点
+- name: ☁️ 海外云盘
+  type: select
+  proxies:
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  - DIRECT
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇸🇬 新加坡节点
+- name: 📈 海外证券
+  type: select
+  proxies:
+  - 🇭🇰 香港节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - ♻️ 自动选择
+  - 🚀 手动切换
+  - 🚀 节点选择
+  - DIRECT
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇭🇰 香港节点
+- name: 🧑‍💻 开发服务
+  type: select
+  proxies:
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  - DIRECT
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇭🇰 香港节点
+- name: 🎬 奈飞节点
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 📺 Disney+
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 🎥 流媒体
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 📺 B站HMT&巴哈
+  type: select
+  proxies:
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇭🇰 香港节点
+- name: 🎵 TikTok
+  type: select
+  proxies:
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇯🇵 日本节点
+- name: 🎵 Spotify
+  type: select
+  proxies:
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇺🇸 美国节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇸🇬 新加坡节点
+- name: 📲 Telegram
+  type: select
+  proxies:
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇺🇸 美国节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇸🇬 新加坡节点
+- name: 💬 社交通讯
+  type: select
+  proxies:
+  - 🇸🇬 新加坡节点
+  - 🇭🇰 香港节点
+  - 🇺🇸 美国节点
+  - 🇯🇵 日本节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇸🇬 新加坡节点
+
+
+
+- name: 🍎 Apple国内
+  type: select
+  proxies:
+  - DIRECT
+  - 🇺🇸 美国节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: DIRECT
+- name: 🍎 Apple海外
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  - DIRECT
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 🪟 微软国内
+  type: select
+  proxies:
+  - DIRECT
+  - 🇺🇸 美国节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: DIRECT
+- name: 🪟 微软海外
+  type: select
+  proxies:
+  - 🇺🇸 美国节点
+  - 🇸🇬 新加坡节点
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  - DIRECT
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇺🇸 美国节点
+- name: 🎮 游戏国内
+  type: select
+  proxies:
+  - DIRECT
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: DIRECT
+- name: 🎮 游戏海外
+  type: select
+  proxies:
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  - DIRECT
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇭🇰 香港节点
+- name: 🌍 海外网站
+  type: select
+  proxies:
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🇯🇵 日本节点
+- name: 🧩 私人规则
+  type: select
+  proxies:
+  - 🌍 海外网站
+  - 🇯🇵 日本节点
+  - 🇭🇰 香港节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🌍 海外网站
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🌍 海外网站
+  - ♻️ 自动选择
+  - DIRECT
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇹🇼 台湾节点
+  - 🚀 节点选择
+  x-role: service
+  x-include-all-regions: true
+  x-default: 🌍 海外网站

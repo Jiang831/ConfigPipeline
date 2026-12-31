@@ -1,0 +1,40 @@
+schema_version: 1
+format: mihomo_yaml
+parameter_file: parameters.yaml
+rules_patch_file: rules_patch.yaml
+runtime_ownership:
+  tun: target
+  process_rules: false
+  geodata: target
+  ipv6: target-safe-default
+  dns: target
+rule_provider_directory: ./ruleset
+fake_ip_policy:
+  mode: rule
+  real_ip_rule_sets:
+  - private
+  - lan-private
+  - fakeip-filter
+  - financial-bank-cn
+  - financial-securities-cn
+  - netdisk-cn
+  - httpdns-cn
+  - public-tracker
+  - xiaomi-iot
+dns_targets:
+  local: system
+  direct:
+  - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
+  remote:
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
+  reject: rcode://success
+runtime_client: Clash Meta for Android
+tailscale_integration:
+  hostname: cmfa-mihomo
+  state_dir: ./tailscale/cmfa-mihomo
+  tailnet_cidrs:
+  - 100.64.0.0/10
+  remote_subnets: []
+

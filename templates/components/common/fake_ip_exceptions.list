@@ -1,0 +1,27 @@
+# Fake-IP System Overlay｜第三层兼容补丁
+# 第二层 Semantic Registry 已拥有的域名禁止在此重复。
+# 这里只保留反向解析、游戏/STUN、特殊通配符及少量未纳管的实测兼容项。
++.in-addr.arpa
++.ip6.arpa
+localhost.ptlogin2.qq.com
+localhost.weixin.qq.com
+ntp.*.com
+ntp.*.org
++.stun.playstation.net
++.srv.nintendo.net
++.xboxlive.com
++.battle.net
++.battlenet.com.cn
++.wargaming.net
+stun.*
+stun.*.*
+stun.*.*.*
++.zconnect.cn
++.sgwbox.com
+clash.razord.top
+yacd.haishan.me
++.iq.com
++.moomoobull.com
+api.discogs.com
+i.discogs.com
+st.discogs.com

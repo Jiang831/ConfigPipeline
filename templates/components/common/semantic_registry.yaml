@@ -1,0 +1,202 @@
+# Semantic Registry｜跨层语义唯一来源
+# 一个需要同时影响 Routing / DNS / Fake-IP / Sniffer 的人工兼容语义，只在这里声明一次。
+# 大型业务仍交给 Rule Provider / GEOSITE；Registry 只管理关键基础设施、认证/支付与官方差异。
+# DOMAIN 与 DOMAIN-SUFFIX 会按原语义分别派生到各消费层，避免“精确域名被误扩大成整族后缀”。
+schema_version: 1
+groups:
+- id: financial-direct
+  description: 中国券商、银行、行情与交易所的兼容直连补充
+  route:
+    type: DOMAIN-SUFFIX
+    policy: DIRECT
+    anchor:
+      type: GEOSITE
+      value: taikang
+      policy: DIRECT
+  dns:
+    action: direct
+    resolver: dns-direct-alidns
+  fake_ip: real-ip
+  sniffer: skip
+  domains:
+  - citics.com
+  - htsc.com
+  - ctzq.com
+  - cdzq.com
+  - 95579.com
+  - foundersc.com
+  - ebscn.com
+  - hfzq.com
+  - hlzq.com
+  - huayuanstock.com
+  - sxzq.com
+  - xbsec.com
+  - xczq.com
+  - cnpsec.com
+  - bhzq.com
+  - hnchasing.com
+  - yxzq.com
+  - ubssecurities.com
+  - spdb.com
+  - cgbchina.com
+  - hengfengbank.com
+  - ai-bank.com
+  - netsunion.com
+  - 10jqka.com
+  - iwencai.com
+  - myhexin.com
+  - 51ifind.com
+  - windin.com
+  - wind.com
+  - xueqiu.com
+  - xqimg.com
+  - tdx.com
+  - hexun.com
+  - stockstar.com
+  - cnstock.com
+  - stcn.com
+  - hkex.com.hk
+  - aastocks.com
+  - etnet.com.hk
+  - alibaidutencentweibo.com
+- id: local-special-use
+  description: 本地/私有命名空间｜仅在当前设备或局域网内有意义，统一 DIRECT、真实 IP、跳过嗅探；OpenClash 交给 Dnsmasq，CMFA 交给系统 DNS
+  route:
+    type: DOMAIN-SUFFIX
+    policy: DIRECT
+    anchor:
+      type: RULE-SET
+      value: private
+      policy: DIRECT
+  dns:
+    action: local
+  fake_ip: real-ip
+  sniffer: skip
+  domains:
+  - lan
+  - local
+  - localdomain
+  - home.arpa
+  - internal
+  - localhost
+- id: system-connectivity-direct
+  description: 系统联网检测与 Captive Portal｜保持真实 IP、国内 DNS、直连并跳过嗅探
+  route:
+    type: DOMAIN-SUFFIX
+    policy: DIRECT
+    anchor:
+      type: RULE-SET
+      value: private
+      policy: DIRECT
+  dns:
+    action: direct
+    resolver: dns-direct-dohpub
+  fake_ip: real-ip
+  sniffer: skip
+  domains:
+  - connectivitycheck.gstatic.com
+  - msftconnecttest.com
+  - msftncsi.com
+  - captive.apple.com
+  - connectivitycheck.android.com
+- id: time-sync-exact
+  description: 系统时间同步精确端点｜NTP/系统时间依赖的 HTTPS 时间服务
+  route:
+    type: DOMAIN
+    policy: DIRECT
+    anchor:
+      type: RULE-SET
+      value: private
+      policy: DIRECT
+  dns:
+    action: direct
+    resolver: dns-direct-dohpub
+  fake_ip: real-ip
+  sniffer: skip
+  domains:
+  - time.apple.com
+  - time-ios.apple.com
+  - time.g.aaplimg.com
+  - time.windows.com
+  - time1.cloud.tencent.com
+  - time.ustc.edu.cn
+  - alt1-alt2-time.windows.com
+- id: time-sync-ntp
+  description: NTP 公共域族｜保持真实 IP 与直连，避免时间同步受 Fake-IP / 嗅探影响
+  route:
+    type: DOMAIN-SUFFIX
+    policy: DIRECT
+    anchor:
+      type: RULE-SET
+      value: private
+      policy: DIRECT
+  dns:
+    action: direct
+    resolver: dns-direct-alidns
+  fake_ip: real-ip
+  sniffer: skip
+  domains:
+  - ntp.org
+- id: payment-auth-direct
+  description: 微信支付与常用国内登录认证精确端点｜保持直连、真实 IP 与国内 DNS
+  route:
+    type: DOMAIN
+    policy: DIRECT
+    anchor:
+      type: RULE-SET
+      value: private
+      policy: DIRECT
+  dns:
+    action: direct
+    resolver: dns-direct-dohpub
+  fake_ip: real-ip
+  sniffer: skip
+  domains:
+  - mch.weixin.qq.com
+  - wxpay.qq.com
+  - pay.weixin.qq.com
+  - open.weixin.qq.com
+  - passport.baidu.com
+- id: payment-auth-suffix
+  description: 国内支付基础域族｜统一 DIRECT、国内 DNS、真实 IP 与跳过嗅探
+  route:
+    type: DOMAIN-SUFFIX
+    policy: DIRECT
+    anchor:
+      type: RULE-SET
+      value: private
+      policy: DIRECT
+  dns:
+    action: direct
+    resolver: dns-direct-alidns
+  fake_ip: real-ip
+  sniffer: skip
+  domains:
+  - tenpay.com
+  - wechatpay.com
+  - alipay.com
+  - alipayobjects.com
+- id: pki-foundation-direct
+  description: 常用证书签发 / OCSP / CA 基础域族｜保持直连与真实 IP
+  route:
+    type: DOMAIN-SUFFIX
+    policy: DIRECT
+    anchor:
+      type: RULE-SET
+      value: private
+      policy: DIRECT
+  dns:
+    action: direct
+    resolver: dns-direct-alidns
+  fake_ip: real-ip
+  sniffer: skip
+  domains:
+  - digicert.com
+  - letsencrypt.org
+  - lencr.org
+  - identrust.com
+  - sectigo.com
+  - comodoca.com
+  - usertrust.com
+  - globalsign.com
+  - pki.goog
