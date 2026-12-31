@@ -400,9 +400,8 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         if segno is None:
             raise HTTPException(501, "QR 生成模块未安装")
         qr = segno.make(url)
-        buf = io.BytesIO()
-        qr.svg(buf, scale=5, dark="#111827", light="#ffffff", border=2)
-        return Response(content=buf.getvalue(), media_type="image/svg+xml")
+        svg_text = qr.svg_inline(scale=5, dark="#111827", light="#ffffff", border=2)
+        return Response(content=svg_text, media_type="image/svg+xml")
 
     return app
 
