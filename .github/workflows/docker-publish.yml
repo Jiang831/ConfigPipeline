@@ -192,8 +192,9 @@ jobs:
                       raise RuntimeError("uvicorn failed to start")
                   health = httpx.get(f"{base}/healthz", timeout=5).json()
                   assert health.get("ok") is True, health
-                  assert httpx.get(f"{base}/login", timeout=5).status_code == 200
-                  assert not (data_dir / "管理员初始登录信息.txt").exists()
+                  lg = httpx.get(f"{base}/login", timeout=5)
+                  assert lg.status_code == 200, f"login page {lg.status_code}: {lg.text[:200]}"
+                  assert not (data_dir / "管理员初始登录信息.txt").exists(), "random password file should not exist"
                   with httpx.Client(base_url=base, timeout=5) as client:
                       login = client.post(
                           "/api/auth/login",
@@ -205,7 +206,7 @@ jobs:
                       boot = client.get("/api/bootstrap")
                       assert boot.status_code == 200 and boot.json()["username"] == "myadmin", boot.text
                       qr = client.get("/api/qr/endpoint.yaml")
-                      assert qr.status_code == 200 and "<svg" in qr.text
+                      assert qr.status_code == 200 and "<svg" in qr.text, f"qr {qr.status_code}: {qr.text[:200]}"
                       up = client.post(
                           "/api/sources/upload",
                           headers={"X-CSRF-Token": csrf, "Origin": base},
