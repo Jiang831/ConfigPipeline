@@ -176,22 +176,79 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         auth.change_password(sess.username, body.old_password, body.new_password)
         return {"ok": True, "message": "密码已更新"}
 
-    def _derive_links(pipe_cfg: dict[str, Any]) -> dict[str, str]:
+    def _parse_routers(raw_extra: str, raw_single: str) -> list[dict[str, Any]]:
+        from urllib.parse import urlsplit
+
+        items: list[dict[str, Any]] = []
+        seen_origins: set[str] = set()
+        raw_text = raw_extra.strip()
+        chunks: list[str] = []
+        if raw_text:
+            for part in raw_text.replace(";", "\n").splitlines():
+                s = part.strip()
+                if s:
+                    chunks.append(s)
+        elif raw_single.strip():
+            chunks.append(raw_single.strip())
+
+        for chunk in chunks:
+            segs = [x.strip() for x in chunk.split("|")]
+            name = ""
+            url_part = ""
+            cn_port = 9090
+            if len(segs) == 1:
+                url_part = segs[0]
+            else:
+                if "://" in segs[0]:
+                    url_part = segs[0]
+                else:
+                    name = segs[0]
+                    url_part = segs[1] if len(segs) >= 2 else ""
+                for extra in segs[2:]:
+                    if extra.isdigit():
+                        p = int(extra)
+                        if 1 <= p <= 65535:
+                            cn_port = p
+            if not url_part:
+                continue
+            if "://" not in url_part:
+                url_part = f"http://{url_part}"
+            try:
+                sp = urlsplit(url_part)
+            except ValueError:
+                continue
+            if sp.scheme.lower() not in ("http", "https") or not sp.hostname:
+                continue
+            origin = f"{sp.scheme.lower()}://{sp.netloc}"
+            if origin in seen_origins:
+                continue
+            seen_origins.add(origin)
+            host = sp.hostname
+            ui_base = f"http://{host}:{cn_port}"
+            items.append({
+                "name": name or host,
+                "host": host,
+                "origin": origin,
+                "cn_port": cn_port,
+                "openclash_url": url_part if "/admin/services/openclash" in url_part else f"{origin}/cgi-bin/luci/admin/services/openclash",
+                "mt_openclash_url": f"{origin}/cgi-bin/luci/admin/services/mt_openclash",
+                "dashboard_url": f"{ui_base}/ui/dashboard/",
+                "zashboard_url": f"{ui_base}/ui/zashboard/",
+                "metacubexd_url": f"{ui_base}/ui/metacubexd/",
+            })
+        return items
+
+    def _derive_links(pipe_cfg: dict[str, Any]) -> dict[str, Any]:
         nq = str(pipe_cfg.get("nodequality_url") or settings.nodequality_url or "").strip()
         raw_rt = str(pipe_cfg.get("router_url") or settings.router_url or "").strip()
-        if raw_rt:
-            from urllib.parse import urlsplit
-            sp = urlsplit(raw_rt)
-            origin = f"{sp.scheme}://{sp.netloc}" if sp.scheme and sp.netloc else raw_rt.rstrip("/")
-            oc_url = raw_rt if "/admin/services/" in raw_rt else f"{origin}/cgi-bin/luci/admin/services/openclash"
-            mt_url = f"{origin}/cgi-bin/luci/admin/services/mt_openclash"
-        else:
-            oc_url = ""
-            mt_url = ""
+        raw_extra = str(pipe_cfg.get("extra_routers") or settings.extra_routers or "").strip()
+        routers = _parse_routers(raw_extra, raw_rt)
+        first = routers[0] if routers else None
         return {
             "nodequality_url": nq,
-            "router_url": oc_url,
-            "router_mt_url": mt_url,
+            "router_url": first["openclash_url"] if first else "",
+            "router_mt_url": first["mt_openclash_url"] if first else "",
+            "routers": routers,
         }
 
     @app.get("/api/bootstrap")

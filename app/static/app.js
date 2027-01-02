@@ -183,6 +183,80 @@ function renderLinks(links) {
   apply('link-nq', links?.nodequality_url);
   apply('link-router', links?.router_url);
   apply('link-router-mt', links?.router_mt_url);
+
+  const menu = document.getElementById('router-jump-menu');
+  const panel = document.getElementById('router-jump-panel');
+  const routers = Array.isArray(links?.routers) ? links.routers : [];
+  if (menu && panel) {
+    panel.innerHTML = '';
+    if (!routers.length) {
+      menu.classList.add('d-none');
+      menu.open = false;
+    } else {
+      for (const r of routers) {
+        const grp = document.createElement('div');
+        grp.className = 'cp-jump-group';
+        const title = document.createElement('div');
+        title.className = 'cp-jump-group-title';
+        title.textContent = `${r.name} (${r.host})`;
+        const row = document.createElement('div');
+        row.className = 'cp-jump-links';
+        for (const [label, href] of [
+          ['增强管理', r.mt_openclash_url],
+          ['OpenClash', r.openclash_url],
+          ['Dashboard', r.dashboard_url],
+          ['Zashboard', r.zashboard_url],
+          ['MetaCubeXD', r.metacubexd_url],
+        ]) {
+          if (!href) continue;
+          const link = document.createElement('a');
+          link.className = 'btn btn-sm btn-outline-secondary py-0 px-2';
+          link.href = href;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = label;
+          row.appendChild(link);
+        }
+        grp.appendChild(title);
+        grp.appendChild(row);
+        panel.appendChild(grp);
+      }
+      menu.classList.remove('d-none');
+    }
+  }
+
+  const postBox = document.getElementById('post-publish-links');
+  if (postBox) {
+    postBox.innerHTML = '';
+    const postLinks = [];
+    if (links?.nodequality_url) {
+      postLinks.push(['前往节点诊断', links.nodequality_url, 'btn-outline-primary']);
+    }
+    if (routers.length) {
+      for (const r of routers) {
+        postLinks.push([`${r.name} · 增强管理`, r.mt_openclash_url, 'btn-outline-secondary']);
+      }
+      postLinks.push([`${routers[0].name} · Dashboard`, routers[0].dashboard_url, 'btn-outline-secondary']);
+    }
+    if (!postLinks.length) {
+      postBox.classList.add('d-none');
+    } else {
+      postBox.className = 'cp-subbox p-2 d-flex flex-wrap align-items-center gap-2';
+      const lbl = document.createElement('span');
+      lbl.className = 'small text-secondary';
+      lbl.textContent = '发布后直达：';
+      postBox.appendChild(lbl);
+      for (const [text, href, cls] of postLinks) {
+        const a = document.createElement('a');
+        a.className = `btn btn-sm ${cls} py-0 px-2`;
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = text;
+        postBox.appendChild(a);
+      }
+    }
+  }
 }
 
 function applyPipelineSettingsToForm(ps) {
@@ -210,6 +284,7 @@ function applyPipelineSettingsToForm(ps) {
   document.getElementById('opt-api-secret').placeholder = ps.has_api_secret ? '已配置（留空保持不变）' : '管理面板密钥（可选）';
   document.getElementById('opt-nq-url').value = ps.nodequality_url || '';
   document.getElementById('opt-router-url').value = ps.router_url || '';
+  document.getElementById('opt-extra-routers').value = ps.extra_routers || '';
 }
 
 function collectPipelinePayload() {
@@ -242,6 +317,7 @@ function collectPipelinePayload() {
     api_secret: document.getElementById('opt-api-secret').value.trim(),
     nodequality_url: document.getElementById('opt-nq-url').value.trim(),
     router_url: document.getElementById('opt-router-url').value.trim(),
+    extra_routers: document.getElementById('opt-extra-routers').value.trim(),
   };
 }
 
@@ -338,6 +414,17 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (_e) {}
     });
   }
+
+  document.addEventListener('click', (e) => {
+    const jm = document.getElementById('router-jump-menu');
+    if (jm && jm.open && !jm.contains(e.target)) jm.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const jm = document.getElementById('router-jump-menu');
+      if (jm) jm.open = false;
+    }
+  });
 
   bootstrap().catch((err) => setStatus(err.message, true));
 

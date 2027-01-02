@@ -50,6 +50,7 @@ class Settings:
     log_max_days: int
     default_add_prefix: bool
     default_deep_rename: bool
+    extra_routers: str = ""
 
 
 def load_settings() -> Settings:
@@ -85,4 +86,5 @@ def load_settings() -> Settings:
         log_max_days=_env_int("CP_LOG_MAX_DAYS", 30, minimum=1, maximum=365),
         default_add_prefix=_env_bool("CP_DEFAULT_ADD_PREFIX", True),
         default_deep_rename=_env_bool("CP_DEFAULT_DEEP_RENAME", True),
+        extra_routers=os.environ.get("CP_EXTRA_ROUTERS", "").strip(),
     )

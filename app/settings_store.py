@@ -33,6 +33,7 @@ DEFAULT_PIPELINE_SETTINGS: dict[str, Any] = {
     "api_secret": "",
     "nodequality_url": "",
     "router_url": "",
+    "extra_routers": "",
 }
 
 DEFAULT_UI_SETTINGS: dict[str, Any] = {
@@ -87,6 +88,7 @@ class PipelineSettingsStore:
         out["api_secret"] = self.settings.api_secret
         out["nodequality_url"] = self.settings.nodequality_url
         out["router_url"] = self.settings.router_url
+        out["extra_routers"] = self.settings.extra_routers
 
         for key in DEFAULT_PIPELINE_SETTINGS:
             if key in raw and raw[key] is not None:

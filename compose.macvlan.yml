@@ -1,7 +1,7 @@
 # ConfigPipeline — 可选 Macvlan 独立局域网 IP 部署模板
 services:
   config-pipeline:
-    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.1.0-enhanced}
+    image: ${CP_IMAGE:-ghcr.io/jiang831/configpipeline:1.1.1-enhanced}
     container_name: ${CP_CONTAINER_NAME:-config-pipeline}
     restart: unless-stopped
     init: true
@@ -26,6 +26,7 @@ services:
       CP_API_SECRET: ${CP_API_SECRET:-}
       CP_NODEQUALITY_URL: ${CP_NODEQUALITY_URL:-}
       CP_ROUTER_URL: ${CP_ROUTER_URL:-}
+      CP_EXTRA_ROUTERS: ${CP_EXTRA_ROUTERS:-}
       CP_SNAPSHOT_KEEP: ${CP_SNAPSHOT_KEEP:-30}
       CP_DEFAULT_ADD_PREFIX: ${CP_DEFAULT_ADD_PREFIX:-true}
       CP_DEFAULT_DEEP_RENAME: ${CP_DEFAULT_DEEP_RENAME:-true}

@@ -7,8 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     TZ=Asia/Shanghai
 
 LABEL org.opencontainers.image.title="ConfigPipeline" \
-      org.opencontainers.image.version="1.1.0" \
-      org.opencontainers.image.revision="20261231.4"
+      org.opencontainers.image.version="1.1.1" \
+      org.opencontainers.image.revision="20270102.1"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl tzdata openssl \
@@ -44,8 +44,8 @@ RUN mkdir -p /data /publish /inbox /private \
     && chmod +x /usr/local/bin/mihomo \
     && chmod -R a+rX /srv
 
-EXPOSE 58058
+EXPOSE 51251
 HEALTHCHECK --interval=35s --timeout=5s --start-period=20s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:58058/healthz || exit 1
+    CMD curl -fsS http://127.0.0.1:51251/healthz || exit 1
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "58058", "--workers", "1"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "51251", "--workers", "1"]

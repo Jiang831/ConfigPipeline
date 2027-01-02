@@ -27,8 +27,12 @@
       </div>
       <div class="d-flex align-items-center gap-2">
         <a id="link-nq" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">节点诊断</a>
-        <a id="link-router" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">OpenClash 插件</a>
+        <a id="link-router" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">OpenClash</a>
         <a id="link-router-mt" class="btn btn-sm btn-outline-secondary d-none" target="_blank" rel="noopener">增强管理</a>
+        <details id="router-jump-menu" class="cp-jump-menu d-none">
+          <summary class="btn btn-sm btn-outline-secondary cp-jump-trigger">旁路由与面板 ▾</summary>
+          <div id="router-jump-panel" class="cp-jump-panel"></div>
+        </details>
         <button id="btn-theme" class="cp-icon-btn" type="button" title="外观与主题（11 种外观 × 10+ 配色）" aria-label="外观与主题">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
@@ -249,6 +253,7 @@
               <button id="btn-rollback" class="btn btn-warning" type="button">回退上一版</button>
             </div>
             <div id="published-list" class="d-flex flex-column gap-2 mt-1"></div>
+            <div id="post-publish-links" class="cp-subbox p-2 d-none"></div>
           </div>
         </div>
       </div>
@@ -274,8 +279,9 @@
             <div class="small text-secondary mb-1">私人规则契约（只读不覆盖）与快捷入口地址</div>
             <div id="personal-rules-box" class="cp-mono small mb-2 cp-subbox p-2">读取中...</div>
             <div class="d-flex flex-column gap-1">
-              <input id="opt-nq-url" class="form-control form-control-sm cp-input" type="text" placeholder="节点诊断地址（如 http://192.168.x.x:58094）" />
-              <input id="opt-router-url" class="form-control form-control-sm cp-input" type="text" placeholder="主力旁路由 OpenClash 地址" />
+              <input id="opt-nq-url" class="form-control form-control-sm cp-input" type="text" placeholder="节点诊断地址（如 http://192.0.2.51:51252）" />
+              <input id="opt-router-url" class="form-control form-control-sm cp-input" type="text" placeholder="主力旁路由地址（如 http://192.0.2.252）" />
+              <textarea id="opt-extra-routers" class="form-control form-control-sm cp-input cp-mono" rows="2" placeholder="多旁路由快捷入口（每行或分号分隔：名称|http://192.0.2.252|9090）"></textarea>
               <button id="btn-save-links" class="btn btn-sm btn-outline-primary mt-1" type="button">保存快捷地址</button>
             </div>
           </div>
